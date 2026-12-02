@@ -29,7 +29,7 @@ Cognition did the opposite: in 2024 they bet that models would keep getting bett
 
 i’m grateful to say i’m lucky. shitposting on twitter and playing video games are main contributors to my happiness today
 
-put yourself in more places where luck can find you, i think the greatest disservice you can do for yourself is not just trying shit. just do things, allow all opportunities to find you instead of making excuses: “i’m not smart enough for ___”, “i’ll do ___ once ___ is done”, “___ is too hard”
+put yourself in more places where luck can find you, i think the greatest disservice you can do for yourself is not just trying shit. just do things, allow all opportunities to find you instead of making excuses: “i’m not smart enough for \_\_\_”, “i’ll do \_\_\_ once \_\_\_ is done”, “\_\_\_ is too hard”
 
 luck is not something you control, but you can maximize for it
 
