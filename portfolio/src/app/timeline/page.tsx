@@ -14,7 +14,7 @@ export default function Experience() {
 
   const experiences: Experience[] = [
     {
-      year: "Jun 2026",
+      year: "Jun 2026 — Present",
       title: "Member of Technical Staff",
       company: "Melius",
       location: "New York, NY",
