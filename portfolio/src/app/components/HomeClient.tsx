@@ -9,13 +9,64 @@ import HalftoneName from './HalftoneName';
 
 import FrierenCompanion from './FrierenCompanion';
 import ExperienceLink, { type Experience } from './ExperienceLink';
+import HoverNote from './HoverNote';
 import ProjectLink, { type Project } from './ProjectLink';
 
 const EXPERIENCES: Experience[] = [
-  { href: 'https://www.melius.com', logo: '/melius.png', role: 'member of technical staff', company: 'melius', date: 'jun 2026' },
-  { href: 'https://www.google.com', logo: '/google.png', role: 'software eng intern', company: 'google', date: 'mar 2026 — jun 2026' },
-  { href: 'https://marci.eecs.utk.edu/index.html', logo: '/marci.png', role: 'researcher', company: 'marci lab', date: 'nov 2025 — feb 2026' },
-  { href: 'https://www.asknexus.ai/', logo: '/nexus.png', role: 'software eng intern', company: 'nexus', date: 'mar 2025 — aug 2025' },
+  {
+    href: 'https://www.melius.com',
+    logo: '/melius.png',
+    role: 'member of technical staff',
+    company: 'melius',
+    date: 'jun 2026',
+    note: {
+      text: [
+        'an ai canvas for creative teams, with images, video and audio on one board.',
+        "i had a summer internship lined up here. then they offered me full-time, and i moved to nyc before finishing my degree. i've shipped more PRs in a month here than in the 20 years before it.",
+      ],
+      photo: { src: '/writings/why-i-joined-melius/offsite.jpg', alt: 'The Melius team at our launch offsite', width: 1000, height: 663 },
+    },
+  },
+  {
+    href: 'https://www.google.com',
+    logo: '/google.png',
+    role: 'software eng intern',
+    company: 'google',
+    date: 'mar 2026 — jun 2026',
+    note: {
+      text: [
+        'a software engineering internship in nyc, right before i went full-time at melius.',
+        "i announced it on twitter, and my future boss quote-tweeted it to make fun of me. that's when i knew where i wanted to work next.",
+      ],
+      photo: { src: '/writings/why-i-joined-melius/tweet.jpg', alt: "My future boss's quote tweet of my Google internship announcement", width: 588, height: 200 },
+    },
+  },
+  {
+    href: 'https://marci.eecs.utk.edu/index.html',
+    logo: '/marci.png',
+    role: 'researcher',
+    company: 'marci lab',
+    date: 'nov 2025 — feb 2026',
+    note: {
+      text: [
+        'a computer vision lab at the university of tennessee.',
+        'i did research under a professor and built stuff for the govt as a junior, right before moving to nyc for google.',
+      ],
+    },
+  },
+  {
+    href: 'https://www.asknexus.ai/',
+    logo: '/nexus.png',
+    role: 'software eng intern',
+    company: 'nexus',
+    date: 'mar 2025 — aug 2025',
+    note: {
+      text: [
+        'my first internship, at a startup in tennessee when i was a sophomore.',
+        "nexus connects a school district's data so staff can ask it questions in plain language.",
+      ],
+    },
+  },
 ];
 
 const PROJECTS: Project[] = [
@@ -25,11 +76,28 @@ const PROJECTS: Project[] = [
     name: 'adsblox',
     description: "world's first ads library for Roblox devs",
     date: 'dec 2026',
+    note: {
+      text: [
+        "it archives sponsored roblox ads as they're spotted, so devs can see what other games are running and for how long.",
+        'you can also track player counts, make thumbnails, or do all of it from claude over mcp.',
+      ],
+      photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 473 },
+    },
   },
 ];
 
 export default function HomeClient() {
   const [showEmailPopup, setShowEmailPopup] = useState(false);
+  const [openNote, setOpenNote] = useState<string | null>(null);
+
+  const noteProps = (name: string) => {
+    const id = `note-${name.replace(/\s+/g, '-')}`;
+    return {
+      id,
+      open: openNote === id,
+      onOpenChange: (open: boolean) => setOpenNote((current) => (open ? id : current === id ? null : current)),
+    };
+  };
 
   return (
     <div className="home-page" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -44,13 +112,27 @@ export default function HomeClient() {
       {/* exp */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">exp</span>
-        {EXPERIENCES.map((exp) => <ExperienceLink key={exp.company} experience={exp} />)}
+        {EXPERIENCES.map((exp) => {
+          const props = noteProps(exp.company);
+          return (
+            <HoverNote key={exp.company} {...props} href={exp.href} note={exp.note}>
+              <ExperienceLink experience={exp} noteId={props.id} />
+            </HoverNote>
+          );
+        })}
       </div>
 
       {/* projects */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">projects</span>
-        {PROJECTS.map((project) => <ProjectLink key={project.name} project={project} />)}
+        {PROJECTS.map((project) => {
+          const props = noteProps(project.name);
+          return (
+            <HoverNote key={project.name} {...props} href={project.href} note={project.note}>
+              <ProjectLink project={project} noteId={props.id} />
+            </HoverNote>
+          );
+        })}
       </div>
 
       {/* misc */}

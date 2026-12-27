@@ -1,9 +1,12 @@
-export type Experience = { href: string; logo: string; role: string; company: string; date: string };
+import type { Note } from './HoverNote';
 
-export default function ExperienceLink({ experience: exp }: { experience: Experience }) {
+export type Experience = { href: string; logo: string; role: string; company: string; date: string; note: Note };
+
+export default function ExperienceLink({ experience: exp, noteId }: { experience: Experience; noteId: string }) {
   return (
   <a href={exp.href} target="_blank" rel="noopener noreferrer"
     className="home-experience-row home-experience-row--link"
+    aria-describedby={noteId}
     aria-label={`${exp.role} at ${exp.company}, ${exp.date}`}>
     <span className="home-experience-row__left">
       <span className="home-experience-row__affiliation">
