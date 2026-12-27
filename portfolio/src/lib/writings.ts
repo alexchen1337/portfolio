@@ -58,6 +58,24 @@ function collectWritings(options?: { listedOnly?: boolean }): WritingMeta[] {
   return writings;
 }
 
+/** First plain paragraph of a post, trimmed to a link-preview length. */
+export function getExcerpt(content: string): string {
+  const paragraph = content.split(/\n\s*\n/).map((block) => block.trim()).find((block) => /^[^!<#*>-]/.test(block)) ?? "";
+  const text = paragraph
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*`]/g, "")
+    .replace(/\s+/g, " ");
+  if (text.length <= 160) return text;
+  return `${text.slice(0, 160).replace(/\s+\S*$/, "")}…`;
+}
+
+/** The post below this one on `/writings`, looping from the oldest back to the newest. */
+export function getNextWriting(slug: string): WritingMeta | undefined {
+  const writings = getListedWritings();
+  const next = writings[(writings.findIndex((writing) => writing.slug === slug) + 1) % writings.length];
+  return next?.slug === slug ? undefined : next;
+}
+
 /** Every writing slug (for static generation and direct URLs). Unlisted posts still resolve. */
 export function getAllWritings(): WritingMeta[] {
   return collectWritings();

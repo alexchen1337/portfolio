@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { hasSeenIntro, markIntroSeen } from '@/lib/intro';
 
 const NAME_DELAY = 1100;
 const NAME_TRAVEL = 900;
@@ -12,7 +13,7 @@ const DOT_SIZES = 12;
 let hasPlayedIntro = false;
 
 export function willPlayIntro() {
-  return !hasPlayedIntro;
+  return !hasPlayedIntro && !hasSeenIntro();
 }
 
 function smoothstep(value: number) {
@@ -39,6 +40,7 @@ export default function PortfolioIntro({ children }: { children: React.ReactNode
 
   const finish = useCallback(() => {
     hasPlayedIntro = true;
+    markIntroSeen();
     setIsPlaying(false);
   }, []);
 
@@ -50,7 +52,7 @@ export default function PortfolioIntro({ children }: { children: React.ReactNode
     const context = canvas?.getContext('2d');
     const nameCanvas = nameCanvasRef.current;
     const nameContext = nameCanvas?.getContext('2d');
-    if (hasPlayedIntro || reducedMotion.matches || !canvas || !context || !nameCanvas || !nameContext) {
+    if (!willPlayIntro() || reducedMotion.matches || !canvas || !context || !nameCanvas || !nameContext) {
       finish();
       return;
     }
@@ -284,6 +286,7 @@ export default function PortfolioIntro({ children }: { children: React.ReactNode
     const resizeObserver = new ResizeObserver(prepare);
     resizeObserver.observe(canvas);
     window.addEventListener('keydown', skipOnEscape);
+    window.addEventListener('click', finish);
     reducedMotion.addEventListener('change', finish);
     document.addEventListener('visibilitychange', skipWhenHidden);
 
@@ -312,6 +315,7 @@ export default function PortfolioIntro({ children }: { children: React.ReactNode
       window.cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
       window.removeEventListener('keydown', skipOnEscape);
+      window.removeEventListener('click', finish);
       reducedMotion.removeEventListener('change', finish);
       document.removeEventListener('visibilitychange', skipWhenHidden);
     };
