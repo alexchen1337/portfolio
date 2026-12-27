@@ -3,10 +3,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { createBoat, pushBoat, resizeBoat, stepBoat, waterline, type Boat, type WaterBounds } from '@/lib/boat-physics';
+import { createWaveRenderer, DOT_SIZES, DOT_SPACING, MAX_RIPPLES } from '@/lib/wave-renderer';
 
-const DOT_SPACING = 4;
-const DOT_SIZES = 10;
-const FRAME_INTERVAL = 1000 / 24;
+const FALLBACK_FRAME_INTERVAL = 1000 / 24;
 const SINK_DURATION = 700;
 
 export default function HalftoneWaves() {
@@ -21,11 +20,15 @@ export default function HalftoneWaves() {
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
+    if (!canvas) return;
+    // The intro copies this canvas at any point in a frame, so keep its pixels.
+    const gl = canvas.getContext('webgl2', { antialias: false, depth: false, preserveDrawingBuffer: true });
+    const context = gl ? null : canvas.getContext('2d');
+    if (!gl && !context) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const ink = getComputedStyle(document.body).getPropertyValue('--halftone-ink').trim();
+    let renderer = gl && createWaveRenderer(gl, ink);
     let width = 0;
     let height = 0;
     let frameId = 0;
@@ -48,17 +51,24 @@ export default function HalftoneWaves() {
       const bounds = canvas.getBoundingClientRect();
       const x = event.detail === 0 ? width / 2 : event.clientX - bounds.left;
       const y = event.detail === 0 ? height * 0.6 : event.clientY - bounds.top;
-      ripples = [...ripples.slice(-4), { x, y, born: elapsedRef.current }];
+      ripples = [...ripples.slice(1 - MAX_RIPPLES), { x, y, born: elapsedRef.current }];
       if (boatStateRef.current) pushBoat(boatStateRef.current, x, y);
     };
     surface?.addEventListener('pointermove', move);
     surface?.addEventListener('pointerleave', leave);
     surface?.addEventListener('click', splash);
 
-    const draw = (time: number) => {
+    const draw = (time: number, delta = 0) => {
+      const target = pointer.active && !reducedMotion.matches ? 1 : 0;
+      pointer.strength += (target - pointer.strength) * (1 - Math.exp(-4.8 * delta));
+      if (ripples.length) ripples = ripples.filter((ripple) => time - ripple.born < 2.8);
+      if (context) drawFallback(context, time);
+      else renderer?.draw({ width, height, time, pointer, ripples });
+    };
+
+    // Same field on the CPU, for browsers without WebGL 2.
+    const drawFallback = (context: CanvasRenderingContext2D, time: number) => {
       context.clearRect(0, 0, width, height);
-      pointer.strength += ((pointer.active && !reducedMotion.matches ? 1 : 0) - pointer.strength) * 0.18;
-      ripples = ripples.filter((ripple) => time - ripple.born < 2.8);
 
       // Keep a regular print grid; varying dot area creates the wave shading.
       // Batch dots by size so the canvas only needs ten fills per frame.
@@ -124,7 +134,6 @@ export default function HalftoneWaves() {
     };
 
     const animate = (timestamp: number) => {
-      // Physics runs at display speed; the more expensive dot field stays at 24fps.
       const delta = Math.min(Math.max(0, timestamp - lastTick), 80) / 1000;
       lastTick = timestamp;
       elapsedRef.current += delta;
@@ -132,9 +141,10 @@ export default function HalftoneWaves() {
         stepBoat(boatStateRef.current, delta, { width, height }, elapsedRef.current);
         positionBoat();
       }
-      if (timestamp - lastFrame >= FRAME_INTERVAL) {
+      // The GPU draws at display speed; the CPU fallback stays at 24fps.
+      if (gl || timestamp - lastFrame >= FALLBACK_FRAME_INTERVAL) {
+        draw(elapsedRef.current, (timestamp - lastFrame) / 1000);
         lastFrame = timestamp;
-        draw(elapsedRef.current);
       }
       frameId = window.requestAnimationFrame(animate);
     };
@@ -171,9 +181,16 @@ export default function HalftoneWaves() {
       positionBoat();
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       draw(elapsedRef.current);
     };
+    const loseContext = (event: Event) => event.preventDefault();
+    const restoreContext = () => {
+      renderer = gl && createWaveRenderer(gl, ink);
+      draw(elapsedRef.current);
+    };
+    canvas.addEventListener('webglcontextlost', loseContext);
+    canvas.addEventListener('webglcontextrestored', restoreContext);
     const resizeObserver = new ResizeObserver(resize);
     resize();
     resizeObserver.observe(canvas);
@@ -196,6 +213,9 @@ export default function HalftoneWaves() {
       window.clearTimeout(sinkTimeout);
       window.cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
+      canvas.removeEventListener('webglcontextlost', loseContext);
+      canvas.removeEventListener('webglcontextrestored', restoreContext);
+      renderer?.dispose();
       reducedMotion.removeEventListener('change', syncAnimation);
       document.removeEventListener('visibilitychange', syncAnimation);
     };
