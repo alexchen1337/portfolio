@@ -7,6 +7,7 @@ const CHARACTERS = 'abcdefghijklmnopqrstuvwxyz0123456789!?#%&*+=/';
 const DURATION = 1400;
 const FRAME_INTERVAL = 65;
 const DOT_SPACING = { home: 1.3, header: 0.8 };
+const CANVAS_BLEED = 16;
 
 export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 'header' }) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -60,7 +61,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       maskContext.fillText(text, 0, height / 2);
       const pixels = maskContext.getImageData(0, 0, width, height).data;
 
-      context.clearRect(0, 0, width, height);
+      context.clearRect(-CANVAS_BLEED, -CANVAS_BLEED, width + CANVAS_BLEED * 2, height + CANVAS_BLEED * 2);
       context.font = font;
       context.textBaseline = 'middle';
       context.fillStyle = ink;
@@ -91,7 +92,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       const step = Math.min(2, (timestamp - scatterLast) / 16.67 || 1);
       scatterLast = timestamp;
       let moving = false;
-      context.clearRect(0, 0, width, height);
+      context.clearRect(-CANVAS_BLEED, -CANVAS_BLEED, width + CANVAS_BLEED * 2, height + CANVAS_BLEED * 2);
       context.fillStyle = ink;
       context.beginPath();
       for (const dot of cloud) {
@@ -161,9 +162,9 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       height = Math.round(bounds.height);
       if (!width || !height) return;
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      canvas.width = Math.round((width + CANVAS_BLEED * 2) * pixelRatio);
+      canvas.height = Math.round((height + CANVAS_BLEED * 2) * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, CANVAS_BLEED * pixelRatio, CANVAS_BLEED * pixelRatio);
       mask.width = width;
       mask.height = height;
       prepared = true;
@@ -215,7 +216,12 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
   return (
     <span ref={wrapperRef} className={`home-page__name home-page__name--${variant}`} role="img" aria-label={NAME} tabIndex={variant === 'home' ? 0 : undefined}>
       <span className="home-page__name-fallback" aria-hidden="true">{NAME}</span>
-      <canvas ref={canvasRef} className="home-page__name-canvas" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="home-page__name-canvas"
+        style={{ inset: -CANVAS_BLEED, width: `calc(100% + ${CANVAS_BLEED * 2}px)`, height: `calc(100% + ${CANVAS_BLEED * 2}px)` }}
+        aria-hidden="true"
+      />
     </span>
   );
 }
