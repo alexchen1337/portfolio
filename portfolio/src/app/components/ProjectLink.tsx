@@ -9,10 +9,10 @@ export type Project = {
   description?: string;
   logo?: string;
   date: string;
-  note: Note;
+  note?: Note;
 };
 
-export default function ProjectLink({ project, noteId }: { project: Project; noteId: string }) {
+export default function ProjectLink({ project, noteId }: { project: Project; noteId?: string }) {
   const label = project.description
     ? `${project.name} — ${project.description}, ${project.date}`
     : `${project.name}, ${project.date}`;

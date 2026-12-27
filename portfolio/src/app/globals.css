@@ -1038,7 +1038,11 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
   button:active, .pill-link:active, .home-experience-row:active, .home-project-row:active { scale: 1; }
 }
 
-/* Notes that unfold under home rows. */
+/* Hover notes, switched off along with the note code in HomeClient.tsx. To bring them
+   back, move this comment's end up to just below this paragraph and delete the last line.
+   Every note shares one height (min-height below), so rows hold still as you move down
+   the list. The page is placed from its resting height so rows only grow downwards.
+
 .hover-note { position: relative; margin: 0 -12px; border-radius: var(--pill-radius); }
 .home-page .hover-note :is(.home-experience-row, .home-project-row) { margin: 0; }
 .hover-note__body { font-size: 13px; line-height: 1.5; }
@@ -1050,8 +1054,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 .hover-note__photo { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 14px; border-radius: 4px; }
 .hover-note__visit { display: none; }
 
-/* The page is placed from its resting height, so an opening row grows downwards instead
-   of sliding out from under the pointer. It sits higher when an open note needs the room. */
 .container:has(.home-page) {
   --home-resting-height: 503px;
   --home-note-room: 260px;
@@ -1077,9 +1079,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 }
 .hover-note__clip { min-height: 0; overflow: hidden; }
 .hover-note__body { margin: 4px 12px 0; padding: 12px 0 16px; border-top: 1px solid var(--border); }
-/* Every note is the same height here. As one closes the next opens by the same amount,
-   so the rows below hold still and the next one is always just under the pointer.
-   Raise min-height if a longer note outgrows it. */
 @media (min-width: 601px) {
   .hover-note__body {
     display: grid;
@@ -1097,3 +1096,4 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 @media (prefers-reduced-motion: reduce) {
   .hover-note, .hover-note__panel, .hover-note[data-open] .hover-note__panel { transition: none; }
 }
+*/

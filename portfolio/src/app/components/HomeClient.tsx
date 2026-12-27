@@ -2,14 +2,15 @@
 
 import ElasticArrow from './ElasticArrow';
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useState } from 'react';
+// import { useEffect, useRef, type PointerEvent } from 'react';
 import Link from 'next/link';
 import EmailPopup from './EmailPopup';
 import HalftoneName from './HalftoneName';
 
 import FrierenCompanion from './FrierenCompanion';
 import ExperienceLink, { type Experience } from './ExperienceLink';
-import HoverNote from './HoverNote';
+// import HoverNote from './HoverNote';
 import ProjectLink, { type Project } from './ProjectLink';
 
 const EXPERIENCES: Experience[] = [
@@ -19,15 +20,15 @@ const EXPERIENCES: Experience[] = [
     role: 'member of technical staff',
     company: 'melius',
     date: 'jun 2026',
-    note: {
-      lead: 'engineer #2, product',
-      points: [
-        'built ditto 0->1',
-        'engineering: core product, elements, templates, Better Fonts model, third-party integrations (ChatGPT, Slack, etc)',
-        "sometimes i help with marketing for fun (and when i'm allowed to), currently becoming a better growth engineer :)",
-      ],
-      photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 652 },
-    },
+    // note: {
+    //   lead: 'engineer #2, product',
+    //   points: [
+    //     'built ditto 0->1',
+    //     'engineering: core product, elements, templates, Better Fonts model, third-party integrations (ChatGPT, Slack, etc)',
+    //     "sometimes i help with marketing for fun (and when i'm allowed to), currently becoming a better growth engineer :)",
+    //   ],
+    //   photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 652 },
+    // },
   },
   {
     href: 'https://www.google.com',
@@ -35,15 +36,15 @@ const EXPERIENCES: Experience[] = [
     role: 'software eng intern',
     company: 'google',
     date: 'mar 2026 — jun 2026',
-    note: {
-      lead: 'ai search team',
-      points: [
-        'improved ui/ux of transit-related queries at a scale of 100mil+ queries daily',
-        'shipped product features to help reach parity with legacy search',
-        'defined onboarding docs for future interns (permissions are annoying at Google)',
-      ],
-      photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 651 },
-    },
+    // note: {
+    //   lead: 'ai search team',
+    //   points: [
+    //     'improved ui/ux of transit-related queries at a scale of 100mil+ queries daily',
+    //     'shipped product features to help reach parity with legacy search',
+    //     'defined onboarding docs for future interns (permissions are annoying at Google)',
+    //   ],
+    //   photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 651 },
+    // },
   },
   {
     href: 'https://marci.eecs.utk.edu/index.html',
@@ -51,15 +52,15 @@ const EXPERIENCES: Experience[] = [
     role: 'researcher',
     company: 'marci lab',
     date: 'nov 2025 — feb 2026',
-    note: {
-      lead: 'ML project w/ Dr. Santos',
-      points: [
-        'built the entire app end to end, sponsored by the Defense Counterintelligence & Security Agency',
-        'fine-tuned and set up self-serve GPU hosting for gemma models',
-        'set up all infra on aws: ec2, db, storage, networking, ci/cd, frontend hosting',
-      ],
-      photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 652 },
-    },
+    // note: {
+    //   lead: 'ML project w/ Dr. Santos',
+    //   points: [
+    //     'built the entire app end to end, sponsored by the Defense Counterintelligence & Security Agency',
+    //     'fine-tuned and set up self-serve GPU hosting for gemma models',
+    //     'set up all infra on aws: ec2, db, storage, networking, ci/cd, frontend hosting',
+    //   ],
+    //   photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 652 },
+    // },
   },
   {
     href: 'https://www.asknexus.ai/',
@@ -67,15 +68,15 @@ const EXPERIENCES: Experience[] = [
     role: 'software eng intern',
     company: 'nexus',
     date: 'mar 2025 — aug 2025',
-    note: {
-      lead: 'product/data engineer for ai edtech platform',
-      points: [
-        'revamped and improved performance on dashboards, a core product surface',
-        'automated customer feedback/triaging with an in-house support ticket system',
-        'built etl pipelines, cleaned datasets, and other boring stuff to integrate with any third-party vendor',
-      ],
-      photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 652 },
-    },
+    // note: {
+    //   lead: 'product/data engineer for ai edtech platform',
+    //   points: [
+    //     'revamped and improved performance on dashboards, a core product surface',
+    //     'automated customer feedback/triaging with an in-house support ticket system',
+    //     'built etl pipelines, cleaned datasets, and other boring stuff to integrate with any third-party vendor',
+    //   ],
+    //   photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 652 },
+    // },
   },
 ];
 
@@ -86,72 +87,75 @@ const PROJECTS: Project[] = [
     name: 'adsblox',
     description: "world's first ads library for Roblox devs",
     date: 'dec 2026',
-    note: {
-      lead: 'two day side project now revenue generator',
-      points: [
-        'helps roblox devs track, find and generate high-ctr thumbnails',
-        'agent-first, built to be used in ChatGPT, Claude, etc.',
-        'useful services used: vercel, cloudflare, neon, stripe, loops, resend, gcp :)',
-      ],
-      photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 466 },
-    },
+    // note: {
+    //   lead: 'two day side project now revenue generator',
+    //   points: [
+    //     'helps roblox devs track, find and generate high-ctr thumbnails',
+    //     'agent-first, built to be used in ChatGPT, Claude, etc.',
+    //     'useful services used: vercel, cloudflare, neon, stripe, loops, resend, gcp :)',
+    //   ],
+    //   photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 466 },
+    // },
   },
 ];
 
-const NOTE_OPEN_DELAY_MS = 140;
-const NOTE_SWITCH_DELAY_MS = 70;
-const NOTE_CLOSE_DELAY_MS = 250;
+// Hover notes are switched off for now. To bring them back, uncomment the note code in
+// this file and the matching block at the end of globals.css.
+// const NOTE_OPEN_DELAY_MS = 140;
+// const NOTE_SWITCH_DELAY_MS = 70;
+// const NOTE_CLOSE_DELAY_MS = 250;
 
 export default function HomeClient() {
   const [showEmailPopup, setShowEmailPopup] = useState(false);
-  const [openNote, setOpenNote] = useState<string | null>(null);
+  // const [openNote, setOpenNote] = useState<string | null>(null);
 
-  const hoverTimer = useRef(0);
-  const pendingNote = useRef<string | null>(null);
+  // const hoverTimer = useRef(0);
+  // const pendingNote = useRef<string | null>(null);
 
-  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+  // useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
-  const cancelHover = () => {
-    window.clearTimeout(hoverTimer.current);
-    pendingNote.current = null;
-  };
+  // const cancelHover = () => {
+  //   window.clearTimeout(hoverTimer.current);
+  //   pendingNote.current = null;
+  // };
 
-  // Open on a short pause, so sweeping across the list doesn't open every row.
-  // Only real movement counts: a row that slides under a resting pointer stays shut.
-  const hoverNote = (id: string, event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return;
-    if (openNote === id || pendingNote.current === id) return;
-    cancelHover();
-    pendingNote.current = id;
-    hoverTimer.current = window.setTimeout(() => {
-      pendingNote.current = null;
-      setOpenNote(id);
-    }, openNote ? NOTE_SWITCH_DELAY_MS : NOTE_OPEN_DELAY_MS);
-  };
+  // // Open on a short pause, so sweeping across the list doesn't open every row.
+  // // Only real movement counts: a row that slides under a resting pointer stays shut.
+  // const hoverNote = (id: string, event: PointerEvent) => {
+  //   if (event.pointerType !== 'mouse') return;
+  //   if (openNote === id || pendingNote.current === id) return;
+  //   cancelHover();
+  //   pendingNote.current = id;
+  //   hoverTimer.current = window.setTimeout(() => {
+  //     pendingNote.current = null;
+  //     setOpenNote(id);
+  //   }, openNote ? NOTE_SWITCH_DELAY_MS : NOTE_OPEN_DELAY_MS);
+  // };
 
-  const leaveNotes = (event: PointerEvent) => {
-    if (event.pointerType !== 'mouse') return;
-    cancelHover();
-    hoverTimer.current = window.setTimeout(() => setOpenNote(null), NOTE_CLOSE_DELAY_MS);
-  };
+  // const leaveNotes = (event: PointerEvent) => {
+  //   if (event.pointerType !== 'mouse') return;
+  //   cancelHover();
+  //   hoverTimer.current = window.setTimeout(() => setOpenNote(null), NOTE_CLOSE_DELAY_MS);
+  // };
 
-  const keepNotes = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse') cancelHover();
-  };
+  // const keepNotes = (event: PointerEvent) => {
+  //   if (event.pointerType === 'mouse') cancelHover();
+  // };
 
-  const noteProps = (name: string) => {
-    const id = `note-${name.replace(/\s+/g, '-')}`;
-    return {
-      id,
-      open: openNote === id,
-      onHover: (event: PointerEvent) => hoverNote(id, event),
-      onHoverEnd: cancelHover,
-      onOpenChange: (open: boolean) => setOpenNote((current) => (open ? id : current === id ? null : current)),
-    };
-  };
+  // const noteProps = (name: string) => {
+  //   const id = `note-${name.replace(/\s+/g, '-')}`;
+  //   return {
+  //     id,
+  //     open: openNote === id,
+  //     onHover: (event: PointerEvent) => hoverNote(id, event),
+  //     onHoverEnd: cancelHover,
+  //     onOpenChange: (open: boolean) => setOpenNote((current) => (open ? id : current === id ? null : current)),
+  //   };
+  // };
 
+  // Hover notes also need onPointerEnter={keepNotes} onPointerLeave={leaveNotes} on this div.
   return (
-    <div className="home-page" onPointerEnter={keepNotes} onPointerLeave={leaveNotes} style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+    <div className="home-page" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
 
       {/* header: name | avatar */}
       <div className="home-page__top">
@@ -163,27 +167,29 @@ export default function HomeClient() {
       {/* exp */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">exp</span>
-        {EXPERIENCES.map((exp) => {
+        {EXPERIENCES.map((exp) => <ExperienceLink key={exp.company} experience={exp} />)}
+        {/* EXPERIENCES.map((exp) => {
           const props = noteProps(exp.company);
           return (
-            <HoverNote key={exp.company} {...props} href={exp.href} note={exp.note}>
+            <HoverNote key={exp.company} {...props} href={exp.href} note={exp.note!}>
               <ExperienceLink experience={exp} noteId={props.id} />
             </HoverNote>
           );
-        })}
+        }) */}
       </div>
 
       {/* projects */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">projects</span>
-        {PROJECTS.map((project) => {
+        {PROJECTS.map((project) => <ProjectLink key={project.name} project={project} />)}
+        {/* PROJECTS.map((project) => {
           const props = noteProps(project.name);
           return (
-            <HoverNote key={project.name} {...props} href={project.href} note={project.note}>
+            <HoverNote key={project.name} {...props} href={project.href} note={project.note!}>
               <ProjectLink project={project} noteId={props.id} />
             </HoverNote>
           );
-        })}
+        }) */}
       </div>
 
       {/* misc */}

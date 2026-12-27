@@ -1,8 +1,8 @@
 import type { Note } from './HoverNote';
 
-export type Experience = { href: string; logo: string; role: string; company: string; date: string; note: Note };
+export type Experience = { href: string; logo: string; role: string; company: string; date: string; note?: Note };
 
-export default function ExperienceLink({ experience: exp, noteId }: { experience: Experience; noteId: string }) {
+export default function ExperienceLink({ experience: exp, noteId }: { experience: Experience; noteId?: string }) {
   return (
   <a href={exp.href} target="_blank" rel="noopener noreferrer"
     className="home-experience-row home-experience-row--link"
