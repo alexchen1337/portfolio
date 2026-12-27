@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
-import { getWritingBySlug, getAllWritings } from "@/lib/writings";
+import { FEED_TYPES, SITE_NAME } from "@/lib/site";
+import { getWritingBySlug, getAllWritings, getExcerpt, getNextWriting } from "@/lib/writings";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -12,6 +15,28 @@ export async function generateStaticParams() {
   return writings.map((w) => ({ slug: w.slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const writing = getWritingBySlug(slug);
+  if (!writing) return {};
+
+  const url = `/writings/${slug}`;
+  const description = getExcerpt(writing.content);
+  return {
+    title: writing.title,
+    description,
+    alternates: { canonical: url, types: FEED_TYPES },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title: writing.title,
+      description,
+      url,
+      publishedTime: writing.date,
+    },
+  };
+}
+
 export default async function WritingPage({ params }: Props) {
   const { slug } = await params;
   const writing = getWritingBySlug(slug);
@@ -19,6 +44,8 @@ export default async function WritingPage({ params }: Props) {
   if (!writing) {
     notFound();
   }
+
+  const next = getNextWriting(slug);
 
   return (
     <article className="writings-article" data-writing={writing.slug}>
@@ -37,6 +64,15 @@ export default async function WritingPage({ params }: Props) {
       <div className="writings-markdown">
         <ReactMarkdown rehypePlugins={[rehypeRaw]}>{writing.content}</ReactMarkdown>
       </div>
+
+      {next && (
+        <Link href={`/writings/${next.slug}`} className="next-writing">
+          <span className="next-writing__label">next</span>
+          <span className="next-writing__title">
+            {next.title} <span className="next-writing__arrow" aria-hidden="true">{"->"}</span>
+          </span>
+        </Link>
+      )}
     </article>
   );
 }
