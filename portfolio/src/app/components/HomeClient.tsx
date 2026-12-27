@@ -2,7 +2,7 @@
 
 import ElasticArrow from './ElasticArrow';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import Link from 'next/link';
 import EmailPopup from './EmailPopup';
 import HalftoneName from './HalftoneName';
@@ -23,10 +23,10 @@ const EXPERIENCES: Experience[] = [
       lead: 'engineer #2, product',
       points: [
         'built ditto 0->1',
-        'engineering: core product, elements, templates, Better Fonts model, third-party integrations (ChatGPT, Slack, etc), currently becoming a better growth engineer :)',
-        "sometimes i help with marketing for fun (and when i'm allowed to)",
+        'engineering: core product, elements, templates, Better Fonts model, third-party integrations (ChatGPT, Slack, etc)',
+        "sometimes i help with marketing for fun (and when i'm allowed to), currently becoming a better growth engineer :)",
       ],
-      photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 696 },
+      photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 652 },
     },
   },
   {
@@ -42,7 +42,7 @@ const EXPERIENCES: Experience[] = [
         'shipped product features to help reach parity with legacy search',
         'defined onboarding docs for future interns (permissions are annoying at Google)',
       ],
-      photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 552 },
+      photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 651 },
     },
   },
   {
@@ -58,7 +58,7 @@ const EXPERIENCES: Experience[] = [
         'fine-tuned and set up self-serve GPU hosting for gemma models',
         'set up all infra on aws: ec2, db, storage, networking, ci/cd, frontend hosting',
       ],
-      photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 574 },
+      photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 652 },
     },
   },
   {
@@ -74,7 +74,7 @@ const EXPERIENCES: Experience[] = [
         'automated customer feedback/triaging with an in-house support ticket system',
         'built etl pipelines, cleaned datasets, and other boring stuff to integrate with any third-party vendor',
       ],
-      photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 630 },
+      photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 652 },
     },
   },
 ];
@@ -97,21 +97,60 @@ const PROJECTS: Project[] = [
   },
 ];
 
+const NOTE_OPEN_DELAY_MS = 140;
+const NOTE_SWITCH_DELAY_MS = 70;
+const NOTE_CLOSE_DELAY_MS = 250;
+
 export default function HomeClient() {
   const [showEmailPopup, setShowEmailPopup] = useState(false);
   const [openNote, setOpenNote] = useState<string | null>(null);
+
+  const hoverTimer = useRef(0);
+  const pendingNote = useRef<string | null>(null);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  const cancelHover = () => {
+    window.clearTimeout(hoverTimer.current);
+    pendingNote.current = null;
+  };
+
+  // Open on a short pause, so sweeping across the list doesn't open every row.
+  // Only real movement counts: a row that slides under a resting pointer stays shut.
+  const hoverNote = (id: string, event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return;
+    if (openNote === id || pendingNote.current === id) return;
+    cancelHover();
+    pendingNote.current = id;
+    hoverTimer.current = window.setTimeout(() => {
+      pendingNote.current = null;
+      setOpenNote(id);
+    }, openNote ? NOTE_SWITCH_DELAY_MS : NOTE_OPEN_DELAY_MS);
+  };
+
+  const leaveNotes = (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return;
+    cancelHover();
+    hoverTimer.current = window.setTimeout(() => setOpenNote(null), NOTE_CLOSE_DELAY_MS);
+  };
+
+  const keepNotes = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') cancelHover();
+  };
 
   const noteProps = (name: string) => {
     const id = `note-${name.replace(/\s+/g, '-')}`;
     return {
       id,
       open: openNote === id,
+      onHover: (event: PointerEvent) => hoverNote(id, event),
+      onHoverEnd: cancelHover,
       onOpenChange: (open: boolean) => setOpenNote((current) => (open ? id : current === id ? null : current)),
     };
   };
 
   return (
-    <div className="home-page" style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+    <div className="home-page" onPointerEnter={keepNotes} onPointerLeave={leaveNotes} style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
 
       {/* header: name | avatar */}
       <div className="home-page__top">

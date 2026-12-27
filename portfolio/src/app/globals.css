@@ -811,10 +811,7 @@ p {
 @media (max-width: 600px) {
   body:has(.home-page) {
     --waves-height: clamp(100px, 16svh, 132px);
-    position: relative;
-    min-height: 100svh;
   }
-  body:has(.home-page) .halftone-waves { position: absolute; }
   .container:has(.home-page) { padding: 24px; }
   .home-page .home-experience-row { flex-wrap: wrap; gap: 0; }
   .home-page .home-experience-row__left { flex-basis: 100%; }
@@ -1074,8 +1071,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 @keyframes draw-check { to { stroke-dashoffset: 0; } }
 
 @media (max-width: 600px) {
-  body:has(.home-page) .wave-footer { position: absolute; }
-  body:has(.home-page) .paper-boat { position: absolute; top: auto; bottom: calc(var(--waves-height) - 44px); }
   .home-page .frieren-button { height: auto; }
 }
 
@@ -1091,78 +1086,63 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 
 .container { z-index: 1; }
 
-/* Notes on home rows. Each photo prints in halftone ink, then its colour develops through the dots. */
+/* Notes that unfold under home rows. */
 .hover-note { position: relative; margin: 0 -12px; border-radius: var(--pill-radius); }
 .home-page .hover-note :is(.home-experience-row, .home-project-row) { margin: 0; }
-.hover-note__body p { margin: 0; line-height: 1.45; text-wrap: pretty; }
-.hover-note__body ul { margin-top: 8px; list-style: none; color: var(--muted); }
-.hover-note__body li { position: relative; padding-left: 14px; line-height: 1.45; text-wrap: pretty; }
+.hover-note__body { font-size: 13px; line-height: 1.5; }
+.hover-note__body p { margin: 0; text-wrap: pretty; }
+.hover-note__body ul { margin-top: 6px; list-style: none; color: var(--muted); }
+.hover-note__body li { position: relative; padding-left: 13px; text-wrap: pretty; }
 .hover-note__body li + li { margin-top: 4px; }
-.hover-note__body li::before { content: ''; position: absolute; top: 0.62em; left: 1px; width: 4px; height: 4px; border-radius: 50%; background: var(--halftone-ink); }
+.hover-note__body li::before { content: ''; position: absolute; top: 0.65em; left: 1px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.hover-note__photo { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 14px; border-radius: 4px; }
 .hover-note__visit { display: none; }
-.note-photo { position: relative; display: block; width: 100%; margin-top: 14px; overflow: hidden; border-radius: 4px; }
-.note-photo canvas, .note-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-@media (prefers-reduced-motion: no-preference) {
-  .note-photo img {
-    -webkit-mask: radial-gradient(circle, #000 var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / 5px 5px;
-    mask: radial-gradient(circle, #000 var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / 5px 5px;
-  }
-  .hover-note[data-open] .note-photo img { animation: photo-develop 700ms cubic-bezier(0.33, 1, 0.68, 1) 320ms both; }
-}
-@keyframes photo-develop { from { --halftone-dot: 0px; } to { --halftone-dot: 3.6px; } }
 
-/* Wide screens: the note sits in the margin, so the list never moves. */
-@media (min-width: 1200px) and (hover: hover) {
-  .hover-note__panel {
-    position: absolute;
-    top: 4px;
-    left: calc(100% + 32px);
-    width: min(310px, calc(50vw - 295px));
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(5px);
-    pointer-events: none;
-    transition: opacity 100ms ease, transform 0s 100ms, visibility 0s 100ms;
-  }
-  .hover-note:has(.home-project-row) .hover-note__panel { top: auto; bottom: -110px; }
-  .hover-note[data-open] .hover-note__panel {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-    transition: opacity 180ms ease 60ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
-  }
-}
-
-/* Everywhere else the row unfolds. The page is centred from its resting height,
-   so an opening row grows downwards instead of sliding out from under the pointer. */
-@media not all and (min-width: 1200px) and (hover: hover) {
-  .container:has(.home-page) {
-    --home-resting-height: 503px;
-    justify-content: flex-start;
-    padding-top: max(1.4rem, calc((100svh - var(--waves-height) - var(--home-resting-height)) / 2));
-  }
-  .hover-note { transition: background 150ms ease; }
-  .hover-note[data-open] { background: var(--wash); }
-  .home-page .hover-note :is(.home-experience-row, .home-project-row):hover { background: none; }
-  .hover-note__panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 280ms;
-  }
-  .hover-note[data-open] .hover-note__panel {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1) 130ms, visibility 0s 130ms;
-  }
-  .hover-note__body { min-height: 0; overflow: hidden; padding: 0 12px; }
-  .hover-note__body::before { content: ''; display: block; height: 2px; }
-  .hover-note__body::after { content: ''; display: block; height: 14px; }
-  .note-photo { max-width: 400px; }
+/* The page is centred from its resting height, so an opening row grows downwards
+   instead of sliding out from under the pointer. */
+.container:has(.home-page) {
+  --home-resting-height: 503px;
+  justify-content: flex-start;
+  padding-top: max(1.4rem, calc((100svh - var(--waves-height) - var(--home-resting-height)) / 2));
 }
 @media (max-width: 600px) {
   .container:has(.home-page) { --home-resting-height: 616px; }
 }
+.hover-note { transition: background 150ms ease; }
+.hover-note[data-open] { background: var(--wash); }
+.home-page .hover-note :is(.home-experience-row, .home-project-row):hover { background: none; }
+.hover-note__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 360ms;
+}
+.hover-note[data-open] .hover-note__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.hover-note__clip { min-height: 0; overflow: hidden; }
+.hover-note__body { margin: 4px 12px 0; padding: 12px 0 16px; border-top: 1px solid var(--border); }
+/* Every note is the same height here. As one closes the next opens by the same amount,
+   so the rows below hold still and the next one is always just under the pointer.
+   Raise min-height if a longer note outgrows it. */
+@media (min-width: 601px) {
+  .hover-note__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 176px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    min-height: 200px;
+  }
+  .hover-note__photo { grid-area: 1 / 2 / -1; align-self: start; margin-top: 3px; }
+}
+
+/* On the home page the waves sit at the end of the page, so an open row pushes them down. */
+body:has(.home-page) { position: relative; min-height: 100svh; }
+body:has(.home-page) .wave-footer { position: absolute; }
+body:has(.home-page) .paper-boat { position: absolute; top: auto; bottom: calc(var(--waves-height) - 44px); }
+
 @media (hover: none) {
   .hover-note__visit { display: inline-block; margin-top: 12px; padding-block: 4px; color: var(--muted); }
 }
