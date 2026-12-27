@@ -1,6 +1,7 @@
 'use client';
 
 import ElasticArrow from './ElasticArrow';
+import type { Note } from './HoverNote';
 
 export type Project = {
   href: string;
@@ -8,9 +9,10 @@ export type Project = {
   description?: string;
   logo?: string;
   date: string;
+  note?: Note;
 };
 
-export default function ProjectLink({ project }: { project: Project }) {
+export default function ProjectLink({ project, noteId }: { project: Project; noteId?: string }) {
   const label = project.description
     ? `${project.name} — ${project.description}, ${project.date}`
     : `${project.name}, ${project.date}`;
@@ -21,6 +23,7 @@ export default function ProjectLink({ project }: { project: Project }) {
       target="_blank"
       rel="noopener noreferrer"
       className="home-project-row"
+      aria-describedby={noteId}
       aria-label={label}
     >
       <span className="home-project-row__header">

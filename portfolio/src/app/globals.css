@@ -48,8 +48,8 @@ body {
 }
 
 body {
-  --waves-height: clamp(120px, 22vh, 200px);
-  padding-bottom: var(--waves-height);
+  --pool-height: clamp(72px, 12svh, 110px);
+  padding-bottom: var(--pool-height);
   color: var(--foreground);
   background-color: var(--background);
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
@@ -58,6 +58,7 @@ body {
   line-height: 1.6;
 }
 
+/* Posts have no lava, so they need no room for it. */
 body:has(.writings-article) {
   padding-bottom: 2rem;
 }
@@ -108,8 +109,7 @@ a:hover {
   min-height: 60vh;
 }
 
-/* Route + header transitions: content prints in through a halftone screen,
-   the same dot language as the background */
+/* Route + header transitions: content prints in through a halftone screen */
 @property --halftone-dot {
   syntax: '<length>';
   inherits: false;
@@ -782,16 +782,11 @@ p {
   flex-direction: column;
   justify-content: center;
   max-width: 534px;
-  min-height: calc(100svh - var(--waves-height));
+  min-height: calc(100svh - var(--pool-height));
 }
 .main-content:has(.home-page) { min-height: 0; }
 
 @media (max-width: 600px) {
-  body:has(.home-page) {
-    --waves-height: clamp(100px, 16svh, 132px);
-    position: relative;
-    min-height: 100svh;
-  }
   .container:has(.home-page) { padding: 24px; }
   .home-page .home-experience-row { flex-wrap: wrap; gap: 0; }
   .home-page .home-experience-row__left { flex-basis: 100%; }
@@ -1015,14 +1010,9 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 .not-found__title { margin: 1.5rem 0 0.5rem; }
 .not-found__text { max-width: 40ch; font-size: 14px; color: var(--muted); }
 
-/* Fills the margins on wide screens; narrow ones only have the strip below the page. */
-.dither-background { z-index: 0; position: fixed; inset: auto 0 0; display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
-@media (max-width: 900px) { .dither-background { height: var(--waves-height); } }
-
-.dither-picker { z-index: 3; position: fixed; top: 12px; left: 50%; display: flex; gap: 2px; max-width: calc(100vw - 16px); padding: 4px; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--background); translate: -50% 0; }
-.dither-picker button { flex-shrink: 0; padding: 4px 9px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 11px; white-space: nowrap; cursor: pointer; }
-.dither-picker button:hover { background: var(--wash); color: var(--hover-fg); }
-.dither-picker button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
+/* The lava pools along the bottom of the page and squashes against the text. */
+.lava-background { z-index: 0; position: fixed; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.container { z-index: 1; }
 
 .email-popup { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: var(--foreground); }
 .email-popup:not([open]) { display: none; }
@@ -1045,7 +1035,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 @keyframes draw-check { to { stroke-dashoffset: 0; } }
 
 @media (max-width: 600px) {
-  body:has(.home-page) .dither-background { position: absolute; }
   .home-page .frieren-button { height: auto; }
 }
 
@@ -1058,4 +1047,62 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
   button:active, .pill-link:active, .home-experience-row:active, .home-project-row:active { scale: 1; }
 }
 
-.container { z-index: 1; }
+/* Hover notes, switched off along with the note code in HomeClient.tsx. To bring them
+   back, move this comment's end up to just below this paragraph and delete the last line.
+   Every note shares one height (min-height below), so rows hold still as you move down
+   the list. The page is placed from its resting height so rows only grow downwards.
+
+.hover-note { position: relative; margin: 0 -12px; border-radius: var(--pill-radius); }
+.home-page .hover-note :is(.home-experience-row, .home-project-row) { margin: 0; }
+.hover-note__body { font-size: 13px; line-height: 1.5; }
+.hover-note__body p { margin: 0; text-wrap: pretty; }
+.hover-note__body ul { margin-top: 6px; list-style: none; color: var(--muted); }
+.hover-note__body li { position: relative; padding-left: 13px; text-wrap: pretty; }
+.hover-note__body li + li { margin-top: 4px; }
+.hover-note__body li::before { content: ''; position: absolute; top: 0.65em; left: 1px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.hover-note__photo { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 14px; border-radius: 4px; }
+.hover-note__visit { display: none; }
+
+.container:has(.home-page) {
+  --home-resting-height: 503px;
+  --home-note-room: 260px;
+  justify-content: flex-start;
+  padding-top: max(1.4rem, min((100svh - var(--home-resting-height)) / 2, 100svh - var(--home-resting-height) - var(--home-note-room)));
+}
+@media (max-width: 600px) {
+  .container:has(.home-page) { --home-resting-height: 616px; --home-note-room: 0px; }
+}
+.hover-note { transition: background 150ms ease; }
+.hover-note[data-open] { background: var(--wash); }
+.home-page .hover-note :is(.home-experience-row, .home-project-row):hover { background: none; }
+.hover-note__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 360ms;
+}
+.hover-note[data-open] .hover-note__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+.hover-note__clip { min-height: 0; overflow: hidden; }
+.hover-note__body { margin: 4px 12px 0; padding: 12px 0 16px; border-top: 1px solid var(--border); }
+@media (min-width: 601px) {
+  .hover-note__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 176px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 16px;
+    min-height: 200px;
+  }
+  .hover-note__photo { grid-area: 1 / 2 / -1; align-self: start; margin-top: 3px; }
+}
+
+@media (hover: none) {
+  .hover-note__visit { display: inline-block; margin-top: 12px; padding-block: 4px; color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-note, .hover-note__panel, .hover-note[data-open] .hover-note__panel { transition: none; }
+}
+*/
