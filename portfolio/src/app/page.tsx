@@ -5,7 +5,6 @@ import HomeClient from "./components/HomeClient";
 import JsonLd from "./components/JsonLd";
 
 export const metadata: Metadata = {
-  title: { absolute: "alex chen | software engineer at melius, previously google" },
   alternates: { canonical: "/", types: FEED_TYPES },
 };
 
