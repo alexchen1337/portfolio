@@ -20,12 +20,11 @@ const EXPERIENCES: Experience[] = [
     company: 'melius',
     date: 'jun 2026',
     note: {
-      lead: 'product engineer and 2nd engineering hire.',
+      lead: 'engineer #2, product',
       points: [
-        'took ditto, our tool for swapping anyone into any video, from 0 to 1 as its only engineer',
-        'helped build the core canvas that everything else runs on',
-        'shipped elements, templates, our better fonts model, and integrations with chatgpt, slack and more',
-        'plus more PRs than anyone should read in one sitting',
+        'built ditto 0->1',
+        'engineering: core product, elements, templates, Better Fonts model, third-party integrations (ChatGPT, Slack, etc), currently becoming a better growth engineer :)',
+        "sometimes i help with marketing for fun (and when i'm allowed to)",
       ],
       photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 696 },
     },
@@ -37,9 +36,11 @@ const EXPERIENCES: Experience[] = [
     company: 'google',
     date: 'mar 2026 — jun 2026',
     note: {
-      lead: 'product engineer on the ai search team.',
+      lead: 'ai search team',
       points: [
-        'improved the ui and ux of transit searches, at a scale of 100m+ queries a day',
+        'improved ui/ux of transit-related queries at a scale of 100mil+ queries daily',
+        'shipped product features to help reach parity with legacy search',
+        'defined onboarding docs for future interns (permissions are annoying at Google)',
       ],
       photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 552 },
     },
@@ -51,11 +52,11 @@ const EXPERIENCES: Experience[] = [
     company: 'marci lab',
     date: 'nov 2025 — feb 2026',
     note: {
-      lead: 'sole engineer on an ai document analysis app, sponsored by the defense counterintelligence and security agency.',
+      lead: 'ML project w/ Dr. Santos',
       points: [
-        'built the whole app end to end',
-        'helped fine-tune a gemma model and host it on aws',
-        'set up all the aws infra: ec2, database, storage, networking and frontend hosting',
+        'built the entire app end to end, sponsored by the Defense Counterintelligence & Security Agency',
+        'fine-tuned and set up self-serve GPU hosting for gemma models',
+        'set up all infra on aws: ec2, db, storage, networking, ci/cd, frontend hosting',
       ],
       photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 574 },
     },
@@ -67,11 +68,11 @@ const EXPERIENCES: Experience[] = [
     company: 'nexus',
     date: 'mar 2025 — aug 2025',
     note: {
-      lead: `product and data integrations engineer. nexus lets school leaders ask their data things like "who's at risk of not graduating?"`,
+      lead: 'product/data engineer for ai edtech platform',
       points: [
-        'helped revamp and speed up dashboards, the 2nd most used part of the product',
-        'helped automate customer feedback with an ai system',
-        'cleaned datasets for ai and connected third-party vendors',
+        'revamped and improved performance on dashboards, a core product surface',
+        'automated customer feedback/triaging with an in-house support ticket system',
+        'built etl pipelines, cleaned datasets, and other boring stuff to integrate with any third-party vendor',
       ],
       photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 630 },
     },
