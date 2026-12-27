@@ -510,6 +510,11 @@ p {
 .home-page .home-page__top {
   padding-bottom: 17px;
 }
+.home-page__heading {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+}
 .home-page__name {
   position: relative;
   display: inline-block;
