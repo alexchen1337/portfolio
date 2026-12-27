@@ -10,6 +10,7 @@ const SINK_DURATION = 700;
 
 export default function HalftoneWaves() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
   const surfaceRef = useRef<HTMLButtonElement>(null);
   const elapsedRef = useRef(0);
   const boatRef = useRef<HTMLSpanElement>(null);
@@ -205,6 +206,8 @@ export default function HalftoneWaves() {
     darkMode.addEventListener('change', recolor);
     document.addEventListener('visibilitychange', syncAnimation);
     syncAnimation();
+    // The canvas stays invisible until its first frame, then the waves ease in.
+    footerRef.current?.setAttribute('data-ready', '');
 
     // Keep the waves moving while they sink out of view, then stop drawing.
     if (isWritingPost) {
@@ -232,7 +235,7 @@ export default function HalftoneWaves() {
 
   return (
     <>
-      <footer className="wave-footer" data-sunk={isWritingPost || undefined} inert={isWritingPost} aria-label="A little ocean">
+      <footer ref={footerRef} className="wave-footer" data-sunk={isWritingPost || undefined} inert={isWritingPost} aria-label="A little ocean">
         <canvas ref={canvasRef} className="halftone-waves" aria-hidden="true" />
         <button ref={surfaceRef} type="button" className="wave-surface" aria-label="Make a ripple to steer the boat" />
       </footer>
