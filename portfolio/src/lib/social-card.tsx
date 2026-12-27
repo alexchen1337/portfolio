@@ -15,7 +15,7 @@ function svgUri(width: number, height: number, body: string) {
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 }
 
-// A still of the site's footer ocean, using the same shading as HalftoneWaves.
+// A halftone ocean along the bottom of the card.
 function waves() {
   const { width } = CARD_SIZE;
   let dots = '';
