@@ -87,10 +87,11 @@ const PROJECTS: Project[] = [
     description: "world's first ads library for Roblox devs",
     date: 'dec 2026',
     note: {
-      lead: 'built in 2 days as a side project, now generating revenue',
+      lead: 'two day side project now revenue generator',
       points: [
         'helps roblox devs track, find and generate high-ctr thumbnails',
-        'agent-first, so it all works from claude or chatgpt too',
+        'agent-first, built to be used in ChatGPT, Claude, etc.',
+        'useful services used: vercel, cloudflare, neon, stripe, loops, resend, gcp :)',
       ],
       photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 466 },
     },
