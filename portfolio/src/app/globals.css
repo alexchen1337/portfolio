@@ -659,7 +659,7 @@ p {
 .home-page .home-experience-row__affiliation {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .home-experience-row__company {
