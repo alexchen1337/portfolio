@@ -85,7 +85,7 @@ const PROJECTS: Project[] = [
     href: 'https://adsblox.com',
     logo: '/adsblox.png',
     name: 'adsblox',
-    description: "world's first ads library for Roblox devs",
+    description: 'growth platform for Roblox devs',
     date: 'dec 2026',
     // note: {
     //   lead: 'two day side project now revenue generator',
