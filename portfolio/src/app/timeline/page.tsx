@@ -32,7 +32,7 @@ export default function Experience() {
       title: "Research Software Engineer",
       company: "MARCI Laboratory",
       location: "Remote",
-      logo: "/marci.png"
+      logo: "/utk.png"
     },
     {
       year: "Mar 2025 — Aug 2025",
