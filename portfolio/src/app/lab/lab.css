@@ -1,0 +1,20 @@
+/* The lab pages are full-bleed, so the shared site chrome steps aside. */
+body:has(.lab) { padding: 0; background: none; line-height: 1.3; }
+body:has(.lab) .container { max-width: none; padding: 0; }
+body:has(.lab) .container > header,
+body:has(.lab) .wave-footer,
+body:has(.lab) .paper-boat { display: none !important; }
+
+.lab { --bar: 36px; --page: calc(100dvh - var(--bar)); }
+.lab h1, .lab h2 { margin: 0; font: inherit; }
+.lab ul { list-style: none; }
+.lab .frieren-viewport { width: var(--frieren, 112px); }
+.lab-socials { display: flex; gap: var(--social-gap, 8px); }
+.lab-socials > a, .lab-socials > button { display: grid; place-items: center; width: var(--social, 40px); height: var(--social, 40px); border: 0; background: none; color: inherit; cursor: pointer; }
+.lab-socials svg { width: 45%; height: 45%; }
+
+.lab-switcher { display: flex; justify-content: center; gap: 4px; height: var(--bar); background: #111; color: #b5b5b5; font: 500 13px/1 system-ui, sans-serif; }
+.lab-switcher a { display: grid; place-items: center; padding: 0 12px; }
+.lab-switcher a:hover { color: #fff; }
+.lab-switcher a[aria-current] { background: #fff; color: #111; }
+.lab-switcher a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }

@@ -1,0 +1,28 @@
+.page { --blue: #1b2df5; --row: clamp(58px, calc((var(--page) - 175px) / 7), 130px); min-height: var(--page); padding: 14px clamp(16px, 2.6vw, 44px) 20px; background: var(--blue); color: #fff; font-family: var(--archivo), sans-serif; }
+.header { --social: 46px; --social-gap: 0px; --frieren: 118px; display: flex; align-items: center; gap: 28px; height: 116px; }
+.page .header h1 { font-size: clamp(26px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.header > :last-child { margin-left: auto; align-self: flex-end; }
+.header a:hover, .header button:hover { color: #ffe14a; }
+
+.section { position: relative; border-top: 3px solid #fff; padding-left: 110px; }
+.section h2 { position: absolute; left: 0; top: 12px; font-size: 17px; font-weight: 600; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--row); margin-right: calc(-1 * clamp(16px, 2.6vw, 44px)); padding: 0 clamp(16px, 2.6vw, 44px) 0 14px; margin-left: -14px; }
+.big { display: flex; align-items: center; gap: 0.22em; font-size: calc(var(--row) * 0.98); line-height: 1; font-weight: 800; font-stretch: 68%; letter-spacing: -0.035em; white-space: nowrap; transition: font-stretch 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.big img { height: 0.56em; width: 0.56em; padding: 0.07em; object-fit: contain; background: #fff; border-radius: 0.12em; }
+.meta { display: grid; flex: none; width: 34%; font-size: clamp(14px, 1.2vw, 18px); }
+.meta b { font-weight: 700; }
+.row:hover, .row:focus-visible { background: #fff; color: var(--blue); outline: 0; }
+.row:hover .big, .row:focus-visible .big { font-stretch: 125%; }
+.header a:focus-visible, .header button:focus-visible { outline: 2px solid #fff; }
+
+@media (max-width: 760px) {
+  .page { --row: auto; }
+  .header { --frieren: 84px; --social: 36px; gap: 6px; height: 92px; }
+  .section { padding: 34px 0 6px; }
+  .section h2 { top: 9px; }
+  .row { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0 -16px; padding: 6px 16px; }
+  .big { font-size: 17vw; line-height: 0.95; }
+  .row:hover .big, .row:focus-visible .big { font-stretch: 90%; }
+  .meta { display: flex; flex-wrap: wrap; width: auto; gap: 0 12px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .big { transition: none; } }
