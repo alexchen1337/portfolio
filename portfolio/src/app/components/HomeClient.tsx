@@ -20,11 +20,14 @@ const EXPERIENCES: Experience[] = [
     company: 'melius',
     date: 'jun 2026',
     note: {
-      text: [
-        'an ai canvas for creative teams, with images, video and audio on one board.',
-        "i had a summer internship lined up here. then they offered me full-time, and i moved to nyc before finishing my degree. i've shipped more PRs in a month here than in the 20 years before it.",
+      lead: 'product engineer and 2nd engineering hire.',
+      points: [
+        'took ditto, our tool for swapping anyone into any video, from 0 to 1 as its only engineer',
+        'helped build the core canvas that everything else runs on',
+        'shipped elements, templates, our better fonts model, and integrations with chatgpt, slack and more',
+        'plus more PRs than anyone should read in one sitting',
       ],
-      photo: { src: '/writings/why-i-joined-melius/offsite.jpg', alt: 'The Melius team at our launch offsite', width: 1000, height: 663 },
+      photo: { src: '/previews/melius.jpg', alt: 'Alex in Times Square under a Nasdaq billboard congratulating Melius on its $25M fundraise', width: 900, height: 696 },
     },
   },
   {
@@ -34,11 +37,11 @@ const EXPERIENCES: Experience[] = [
     company: 'google',
     date: 'mar 2026 — jun 2026',
     note: {
-      text: [
-        'a software engineering internship in nyc, right before i went full-time at melius.',
-        "i announced it on twitter, and my future boss quote-tweeted it to make fun of me. that's when i knew where i wanted to work next.",
+      lead: 'product engineer on the ai search team.',
+      points: [
+        'improved the ui and ux of transit searches, at a scale of 100m+ queries a day',
       ],
-      photo: { src: '/writings/why-i-joined-melius/tweet.jpg', alt: "My future boss's quote tweet of my Google internship announcement", width: 588, height: 200 },
+      photo: { src: '/previews/google.jpg', alt: 'Alex next to the Google sign at the New York office', width: 900, height: 552 },
     },
   },
   {
@@ -48,10 +51,13 @@ const EXPERIENCES: Experience[] = [
     company: 'marci lab',
     date: 'nov 2025 — feb 2026',
     note: {
-      text: [
-        'a computer vision lab at the university of tennessee.',
-        'i did research under a professor and built stuff for the govt as a junior, right before moving to nyc for google.',
+      lead: 'sole engineer on an ai document analysis app, sponsored by the defense counterintelligence and security agency.',
+      points: [
+        'built the whole app end to end',
+        'helped fine-tune a gemma model and host it on aws',
+        'set up all the aws infra: ec2, database, storage, networking and frontend hosting',
       ],
+      photo: { src: '/previews/marci.jpg', alt: 'Alex being tossed in the air at his University of Tennessee graduation', width: 900, height: 574 },
     },
   },
   {
@@ -61,10 +67,13 @@ const EXPERIENCES: Experience[] = [
     company: 'nexus',
     date: 'mar 2025 — aug 2025',
     note: {
-      text: [
-        'my first internship, at a startup in tennessee when i was a sophomore.',
-        "nexus connects a school district's data so staff can ask it questions in plain language.",
+      lead: `product and data integrations engineer. nexus lets school leaders ask their data things like "who's at risk of not graduating?"`,
+      points: [
+        'helped revamp and speed up dashboards, the 2nd most used part of the product',
+        'helped automate customer feedback with an ai system',
+        'cleaned datasets for ai and connected third-party vendors',
       ],
+      photo: { src: '/previews/nexus.jpg', alt: 'A Nexus sweatshirt on a desk', width: 900, height: 630 },
     },
   },
 ];
@@ -77,11 +86,12 @@ const PROJECTS: Project[] = [
     description: "world's first ads library for Roblox devs",
     date: 'dec 2026',
     note: {
-      text: [
-        "it archives sponsored roblox ads as they're spotted, so devs can see what other games are running and for how long.",
-        'you can also track player counts, make thumbnails, or do all of it from claude over mcp.',
+      lead: 'built in 2 days as a side project, now generating revenue.',
+      points: [
+        'helps roblox devs track, find and generate high-ctr thumbnails',
+        'agent-first, so it all works from claude or chatgpt too',
       ],
-      photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 473 },
+      photo: { src: '/previews/adsblox.jpg', alt: 'The adsblox home page', width: 900, height: 466 },
     },
   },
 ];

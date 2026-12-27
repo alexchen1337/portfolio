@@ -1094,8 +1094,11 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 /* Notes on home rows. Each photo prints in halftone ink, then its colour develops through the dots. */
 .hover-note { position: relative; margin: 0 -12px; border-radius: var(--pill-radius); }
 .home-page .hover-note :is(.home-experience-row, .home-project-row) { margin: 0; }
-.hover-note__body p { margin: 0; line-height: 1.55; text-wrap: pretty; }
-.hover-note__body p + p { margin-top: 8px; }
+.hover-note__body p { margin: 0; line-height: 1.45; text-wrap: pretty; }
+.hover-note__body ul { margin-top: 8px; list-style: none; color: var(--muted); }
+.hover-note__body li { position: relative; padding-left: 14px; line-height: 1.45; text-wrap: pretty; }
+.hover-note__body li + li { margin-top: 4px; }
+.hover-note__body li::before { content: ''; position: absolute; top: 0.62em; left: 1px; width: 4px; height: 4px; border-radius: 50%; background: var(--halftone-ink); }
 .hover-note__visit { display: none; }
 .note-photo { position: relative; display: block; width: 100%; margin-top: 14px; overflow: hidden; border-radius: 4px; }
 .note-photo canvas, .note-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }

@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from 'react';
 import NotePhoto, { type Photo } from './NotePhoto';
 
-export type Note = { text: string[]; photo?: Photo };
+export type Note = { lead: string; points: string[]; photo?: Photo };
 
 type HoverNoteProps = {
   id: string;
@@ -41,7 +41,10 @@ export default function HoverNote({ id, href, note, open, onOpenChange, children
       </div>
       <div className="hover-note__panel" id={id}>
         <div className="hover-note__body">
-          {note.text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p>{note.lead}</p>
+          <ul>
+            {note.points.map((point) => <li key={point}>{point}</li>)}
+          </ul>
           {note.photo && <NotePhoto photo={note.photo} />}
           <a href={href} target="_blank" rel="noopener noreferrer" className="hover-note__visit">visit site ↗</a>
         </div>
