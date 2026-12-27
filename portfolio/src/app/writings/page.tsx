@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getListedWritings } from "@/lib/writings";
+
+export const metadata: Metadata = { title: "writings" };
 
 export default function WritingsPage() {
   const writings = getListedWritings();

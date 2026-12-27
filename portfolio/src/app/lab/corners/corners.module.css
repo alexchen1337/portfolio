@@ -1,8 +1,0 @@
-.page { --frieren: 92px; min-height: 100dvh; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; background: #ececea; color: #222; }
-.page { --muted: #6b6b6b; }
-.top, .bottom { display: flex; justify-content: space-between; }
-.top { align-items: center; }
-.bottom { align-items: flex-end; gap: 48px; }
-.bottom > * { width: 100%; max-width: 370px; }
-.right { display: grid; gap: 20px; }
-@media (max-width: 760px) { .bottom { flex-direction: column; align-items: stretch; gap: 22px; } .bottom > * { max-width: none; } }

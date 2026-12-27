@@ -1,5 +1,0 @@
-.page { --muted: #8f8d8a; --frieren: 58px; min-height: 100dvh; display: grid; place-items: center; padding: 72px 24px 48px; background: #151515; color: #d6d4d0; font-size: 17px; line-height: 1.45; }
-.column { width: 100%; max-width: 470px; display: grid; gap: 28px; }
-.top { display: flex; align-items: flex-end; justify-content: space-between; }
-.column img:not([src*='frieren']) { filter: grayscale(1) brightness(1.5); transition: filter 200ms ease; }
-.column a:hover img { filter: none; }

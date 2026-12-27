@@ -5,7 +5,7 @@ export default function Valorant() {
     <div className="copy-body" style={{ maxWidth: '720px', margin: '-1rem auto 0', padding: '0 0 1rem' }}>
       <div style={{ marginBottom: '1.5rem' }}>
         <span className="section-label">// valorant</span>
-        <p style={{ color: '#fff', lineHeight: '1.6', marginTop: '8px', marginBottom: 0 }}>
+        <p style={{ color: 'var(--foreground)', lineHeight: '1.6', marginTop: '8px', marginBottom: 0 }}>
           3x radiant, used to compete semi-professionally—retired now but check out my clips
         </p>
       </div>

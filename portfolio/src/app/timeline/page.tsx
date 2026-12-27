@@ -57,14 +57,14 @@ export default function Experience() {
           fontSize: 'clamp(2rem, 5vw, 2.75rem)',
           fontWeight: '600',
           letterSpacing: '-0.04em',
-          color: '#1d1d1f',
+          color: 'var(--foreground)',
           marginBottom: '0.5rem'
         }}>
           Experience
         </h1>
         {/* <p style={{
           fontSize: '1.1rem',
-          color: '#86868b',
+          color: 'var(--muted)',
           fontWeight: '400',
           letterSpacing: '-0.01em'
         }}>
@@ -83,8 +83,8 @@ export default function Experience() {
               key={index}
               style={{
                 position: 'relative',
-                borderTop: index === 0 ? '1px solid #d2d2d7' : 'none',
-                borderBottom: '1px solid #d2d2d7'
+                borderTop: index === 0 ? '1px solid var(--border)' : 'none',
+                borderBottom: '1px solid var(--border)'
               }}
             >
               <div style={{
@@ -145,7 +145,7 @@ export default function Experience() {
                     <h3 style={{
                       fontSize: '1.125rem',
                       fontWeight: '600',
-                      color: '#1d1d1f',
+                      color: 'var(--foreground)',
                       letterSpacing: '-0.02em',
                       lineHeight: '1.3'
                     }}>
@@ -153,7 +153,7 @@ export default function Experience() {
                     </h3>
                     <span style={{
                       fontSize: '0.875rem',
-                      color: '#86868b',
+                      color: 'var(--muted)',
                       fontWeight: '400',
                       whiteSpace: 'nowrap'
                     }}>
@@ -163,7 +163,7 @@ export default function Experience() {
 
                   <p style={{
                     fontSize: '0.9375rem',
-                    color: '#1d1d1f',
+                    color: 'var(--foreground)',
                     fontWeight: '400',
                     marginBottom: '0.125rem',
                     letterSpacing: '-0.01em'
@@ -173,7 +173,7 @@ export default function Experience() {
 
                   <p style={{
                     fontSize: '0.875rem',
-                    color: '#86868b',
+                    color: 'var(--muted)',
                     fontWeight: '400'
                   }}>
                     {exp.location}
