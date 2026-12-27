@@ -21,8 +21,7 @@ export default function HalftoneWaves() {
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    // The intro copies this canvas at any point in a frame, so keep its pixels.
-    const gl = canvas.getContext('webgl2', { antialias: false, depth: false, preserveDrawingBuffer: true });
+    const gl = canvas.getContext('webgl2', { antialias: false, depth: false });
     const context = gl ? null : canvas.getContext('2d');
     if (!gl && !context) return;
 

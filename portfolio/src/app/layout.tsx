@@ -3,7 +3,6 @@ import { JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import HalftoneWaves from "./components/HalftoneWaves";
-import { INTRO_SEEN_SCRIPT } from "@/lib/intro";
 import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next"
 
@@ -35,7 +34,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
         <div className="container">
           <Header />
           <main className="main-content">

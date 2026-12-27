@@ -56,26 +56,14 @@ export default function HomeClient() {
       {/* misc */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">misc</span>
-        <div className="home-misc">
-          <div className="home-section__under-label valorant-home-inner">
-            <span>writing</span>
-            <Link href="/writings" className="pill-link pill-link--underline micro-link" data-echo="read here">
-              read here <ElasticArrow />
-            </Link>
-          </div>
-          <div className="home-section__under-label valorant-home-inner">
-            <span>valorant <span className="home-misc__note">(3x radiant)</span></span>
-            <a
-              href="https://www.youtube.com/@ChiuceVAL/videos"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pill-link pill-link--underline micro-link"
-              data-echo="watch clips"
-            >
-              watch clips <ElasticArrow />
-            </a>
-          </div>
-        </div>
+        <Link href="/writings" className="home-misc-row">
+          <span>writing</span>
+          <span className="home-misc-row__action">read here <ElasticArrow /></span>
+        </Link>
+        <a href="https://www.youtube.com/@ChiuceVAL/videos" target="_blank" rel="noopener noreferrer" className="home-misc-row">
+          <span>valorant (3x radiant)</span>
+          <span className="home-misc-row__action">watch clips <ElasticArrow /></span>
+        </a>
       </div>
 
       <nav className="home-page__socials" aria-label="Social links">
