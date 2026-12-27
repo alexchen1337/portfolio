@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
-import HalftoneWaves from "./components/HalftoneWaves";
+import DitherBackground from "./components/DitherBackground";
 import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next"
 
@@ -40,7 +40,7 @@ export default function RootLayout({
             {children}
           </main>
         </div>
-        <HalftoneWaves />
+        <DitherBackground />
         <Analytics />
       </body>
     </html>
