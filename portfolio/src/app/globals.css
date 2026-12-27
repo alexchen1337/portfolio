@@ -515,6 +515,13 @@ p {
   flex-shrink: 0;
   margin: 0;
 }
+.home-page__bio {
+  margin: 0;
+  padding-bottom: var(--home-section-pad-y);
+  font-size: var(--home-copy-size);
+  line-height: 1.5;
+  color: var(--muted);
+}
 .home-page__name {
   position: relative;
   display: inline-block;

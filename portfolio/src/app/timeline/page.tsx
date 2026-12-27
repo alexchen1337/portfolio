@@ -28,7 +28,7 @@ export default function Experience() {
       logo: "/google.png"
     },
     {
-      year: "Nov 2025 — Present",
+      year: "Nov 2025 — Feb 2026",
       title: "Research Software Engineer",
       company: "MARCI Laboratory",
       location: "Remote",

@@ -164,6 +164,10 @@ export default function HomeClient() {
         <FrierenCompanion />
       </div>
 
+      <p className="home-page__bio">
+        software engineer in new york. i work at melius, interned at google before that, and built adsblox for roblox devs.
+      </p>
+
       {/* exp */}
       <div className="home-section home-section--stack">
         <span className="section-label home-section__label-pad">exp</span>
