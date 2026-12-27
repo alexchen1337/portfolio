@@ -13,10 +13,10 @@
   /* Hover text on light UI */
   --hover-fg: #1f1427;
   /* One size for // labels, rows, meta, pills (home + copy-body pages) */
-  --home-copy-size: 13px;
+  --home-copy-size: 14.5px;
   --affiliation-line-height: 1.25;
-  --section-label-weight: 500;
-  --section-label-tracking: 0.05em;
+  --section-label-weight: 400;
+  --section-label-tracking: 0;
   --pill-radius: 8px;
   --home-section-pad-y: 18px;
   --home-section-gap: 12px;
@@ -52,7 +52,7 @@ body {
   padding-bottom: var(--pool-height);
   color: var(--foreground);
   background-color: var(--background);
-  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
@@ -180,9 +180,7 @@ p {
 .writings-reading-root {
   --writings-heading: var(--hover-fg);
   --writings-body: var(--foreground);
-  font-family: var(--font-reading), "Songti SC", "STSong", "Noto Serif SC", Georgia, "Times New Roman", serif;
-  letter-spacing: 0.01em;
-  line-height: 2;
+  line-height: 1.75;
   font-weight: 400;
   color: var(--writings-body);
   -webkit-font-smoothing: antialiased;
@@ -198,7 +196,7 @@ p {
 .writings-reading-root .writing-row {
   font-size: 1rem;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   line-height: 1.55;
   align-items: flex-start;
 }
@@ -206,7 +204,7 @@ p {
 .writings-reading-root .list-meta {
   font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   line-height: 1.5;
 }
 
@@ -222,8 +220,8 @@ p {
   width: 100%;
   font-size: 1rem;
   font-weight: 400;
-  letter-spacing: 0.015em;
-  line-height: 2;
+  letter-spacing: 0;
+  line-height: 1.75;
 }
 
 /* The index (back link included) sits mid-page like home; posts stay top-anchored for reading. */
@@ -255,14 +253,13 @@ p {
   display: block;
   font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.03em;
   color: var(--dim);
   line-height: 1.5;
 }
 
 .writings-markdown {
   font-size: 1.0625rem;
-  line-height: 2;
+  line-height: 1.75;
   color: var(--writings-body);
 }
 
@@ -296,14 +293,14 @@ p {
 .writings-markdown p {
   margin-bottom: 2rem;
   color: var(--writings-body);
-  line-height: 2;
+  line-height: 1.75;
 }
 .writings-markdown ul,
 .writings-markdown ol {
   margin-bottom: 2rem;
   padding-left: 1.35rem;
   color: var(--writings-body);
-  line-height: 2;
+  line-height: 1.75;
 }
 .writings-markdown li {
   margin-bottom: 0.75rem;
@@ -362,7 +359,7 @@ p {
   border-left: 3px solid var(--border);
   color: var(--writings-body);
   font-style: italic;
-  line-height: 2;
+  line-height: 1.75;
 }
 .writings-markdown hr {
   border: none;
@@ -390,7 +387,6 @@ p {
 }
 .next-writing__label {
   font-size: 0.8125rem;
-  letter-spacing: 0.03em;
   color: var(--muted);
 }
 .next-writing__title {
@@ -400,7 +396,6 @@ p {
 }
 .next-writing__arrow {
   display: inline-block;
-  font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   font-size: 0.875rem;
   transition: transform 220ms var(--spring-ease);
 }
@@ -479,7 +474,7 @@ p {
 /* // section labels + list body (same rhythm as home) */
 .section-label {
   font-size: var(--home-copy-size);
-  font-weight: 900;
+  font-weight: var(--section-label-weight);
   letter-spacing: var(--section-label-tracking);
   color: var(--muted);
 }
@@ -502,14 +497,10 @@ p {
     --home-row-pad-y: vertical padding inside writing rows
     Site default for these is in :root; home overrides below for a denser landing.
   */
-  --home-copy-size: 14.5px;
-  --section-label-weight: 400;
-  --section-label-tracking: 0;
   --home-section-pad-y: 14px;
   --home-section-gap: 11px;
   --home-row-pad-y: 3px;
   --home-row-pad-x: 0px;
-  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: var(--home-copy-size);
   line-height: 1.45;
 }
@@ -774,7 +765,6 @@ p {
 .home-page .home-social-link { opacity: 1; transition: color 200ms ease, transform 200ms ease; }
 .home-page .home-social-link:hover { color: var(--foreground); transform: scale(1.15); }
 .home-page .home-social-link svg { width: 19px; height: 19px; }
-.home-page .section-label { font-weight: 400; }
 .home-page .home-section__label-pad { padding-bottom: 2px; }
 .home-page .home-page__top { align-items: flex-end; padding-bottom: 14px; }
 .home-page .home-page__name { width: 104px; height: 28px; font-size: 21.5px; }
