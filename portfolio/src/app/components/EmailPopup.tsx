@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import ElasticArrow from './ElasticArrow';
 
 const EMAIL = 'chen.alex603@gmail.com';
 
@@ -12,6 +13,7 @@ export default function EmailPopup({ show, onClose }: Props) {
 
 function EmailDialog({ onClose }: Pick<Props, 'onClose'>) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const copyRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const mountedRef = useRef(false);
   const [status, setStatus] = useState<'idle' | 'folding' | 'copied' | 'error'>('idle');
@@ -20,6 +22,7 @@ function EmailDialog({ onClose }: Pick<Props, 'onClose'>) {
   useEffect(() => {
     mountedRef.current = true;
     dialogRef.current?.showModal();
+    copyRef.current?.focus();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
@@ -39,6 +42,7 @@ function EmailDialog({ onClose }: Pick<Props, 'onClose'>) {
   }, [closing, onClose]);
 
   const copy = async () => {
+    if (status === 'folding') return;
     clearTimeout(timerRef.current);
     setStatus('folding');
     try {
@@ -58,26 +62,34 @@ function EmailDialog({ onClose }: Pick<Props, 'onClose'>) {
       aria-label="Email Alex" onCancel={(event) => { event.preventDefault(); setClosing(true); }}
       onClick={(event) => { if (event.target === event.currentTarget) setClosing(true); }}>
       <div className="email-popup__card">
-        <button type="button" className="email-close" aria-label="Close email dialog" onClick={() => setClosing(true)}>×</button>
+        <div className="email-header">
+          <span className="section-label">email</span>
+          <button type="button" className="email-close" aria-label="Close email dialog" onClick={() => setClosing(true)}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
         <p className="email-address">{EMAIL}</p>
         <div className="email-actions">
-          <button type="button" className="email-action" onClick={copy} disabled={status === 'folding'} data-status={status}>
+          <button ref={copyRef} type="button" className="email-action email-action--primary" onClick={copy} aria-disabled={status === 'folding'} data-status={status}>
             <span className="email-copy-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 {status === 'copied' ? <path className="email-check" d="m4 12 5 5L20 6" /> : <>
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path className="email-flap" d="m3 6 9 7 9-7" />
                 </>}
               </svg>
             </span>
-            <span>{status === 'copied' ? 'copied!' : status === 'folding' ? 'folding…' : 'copy email'}</span>
+            {status === 'copied' ? 'copied' : 'copy email'}
           </button>
           <a className="email-action" href={`mailto:${EMAIL}`}>
-            <span aria-hidden="true" className="email-mail-arrow">↗</span>
-            open mail
+            open mail <ElasticArrow />
           </a>
         </div>
-        <p className="email-feedback" role="status">{status === 'error' ? 'Copy unavailable. Select the address above to copy it.' : status === 'copied' ? 'Ready when you are.' : '\u00a0'}</p>
+        <p className="email-feedback" role="status" data-status={status}>
+          {status === 'error' ? 'Copy unavailable. Select the address above to copy it.' : status === 'copied' ? 'Email address copied.' : ''}
+        </p>
       </div>
     </dialog>
   );
