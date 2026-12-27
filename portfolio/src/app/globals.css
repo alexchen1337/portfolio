@@ -226,6 +226,17 @@ p {
   line-height: 2;
 }
 
+/* The index (back link included) sits mid-page like home; posts stay top-anchored for reading. */
+.container:has(.writings-index) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--pool-height));
+}
+.container:has(.writings-index) .main-content {
+  min-height: 0;
+}
+
 .writings-reading-root .writings-article__header {
   margin-bottom: 2rem;
   text-align: left;

@@ -8,7 +8,7 @@ export default function WritingsPage() {
   const writings = getListedWritings();
 
   return (
-    <div className="copy-body">
+    <div className="copy-body writings-index">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0px' }}>
         {writings.length === 0 ? (
           <p style={{ color: "var(--dim)" }}>no writings yet.</p>
