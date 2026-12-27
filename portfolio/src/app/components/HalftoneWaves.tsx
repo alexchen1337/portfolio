@@ -10,6 +10,7 @@ const SINK_DURATION = 700;
 
 export default function HalftoneWaves() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
   const surfaceRef = useRef<HTMLButtonElement>(null);
   const elapsedRef = useRef(0);
   const boatRef = useRef<HTMLSpanElement>(null);
@@ -21,13 +22,14 @@ export default function HalftoneWaves() {
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    // The intro copies this canvas at any point in a frame, so keep its pixels.
-    const gl = canvas.getContext('webgl2', { antialias: false, depth: false, preserveDrawingBuffer: true });
+    const gl = canvas.getContext('webgl2', { antialias: false, depth: false });
     const context = gl ? null : canvas.getContext('2d');
     if (!gl && !context) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const ink = getComputedStyle(document.body).getPropertyValue('--halftone-ink').trim();
+    const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+    const readInk = () => getComputedStyle(document.body).getPropertyValue('--halftone-ink').trim();
+    let ink = readInk();
     let renderer = gl && createWaveRenderer(gl, ink);
     let width = 0;
     let height = 0;
@@ -191,12 +193,21 @@ export default function HalftoneWaves() {
     };
     canvas.addEventListener('webglcontextlost', loseContext);
     canvas.addEventListener('webglcontextrestored', restoreContext);
+    const recolor = () => {
+      ink = readInk();
+      renderer?.dispose();
+      renderer = gl && createWaveRenderer(gl, ink);
+      draw(elapsedRef.current);
+    };
     const resizeObserver = new ResizeObserver(resize);
     resize();
     resizeObserver.observe(canvas);
     reducedMotion.addEventListener('change', syncAnimation);
+    darkMode.addEventListener('change', recolor);
     document.addEventListener('visibilitychange', syncAnimation);
     syncAnimation();
+    // The canvas stays invisible until its first frame, then the waves ease in.
+    footerRef.current?.setAttribute('data-ready', '');
 
     // Keep the waves moving while they sink out of view, then stop drawing.
     if (isWritingPost) {
@@ -217,13 +228,14 @@ export default function HalftoneWaves() {
       canvas.removeEventListener('webglcontextrestored', restoreContext);
       renderer?.dispose();
       reducedMotion.removeEventListener('change', syncAnimation);
+      darkMode.removeEventListener('change', recolor);
       document.removeEventListener('visibilitychange', syncAnimation);
     };
   }, [isWritingPost]);
 
   return (
     <>
-      <footer className="wave-footer" data-sunk={isWritingPost || undefined} inert={isWritingPost} aria-label="A little ocean">
+      <footer ref={footerRef} className="wave-footer" data-sunk={isWritingPost || undefined} inert={isWritingPost} aria-label="A little ocean">
         <canvas ref={canvasRef} className="halftone-waves" aria-hidden="true" />
         <button ref={surfaceRef} type="button" className="wave-surface" aria-label="Make a ripple to steer the boat" />
       </footer>

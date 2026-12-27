@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import HalftoneWaves from "./components/HalftoneWaves";
-import { INTRO_SEEN_SCRIPT } from "@/lib/intro";
 import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next"
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+});
+
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -29,8 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={jetbrainsMono.variable} suppressHydrationWarning>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
+      <body className={`${jetbrainsMono.variable} ${bricolage.variable}`} suppressHydrationWarning>
         <div className="container">
           <Header />
           <main className="main-content">

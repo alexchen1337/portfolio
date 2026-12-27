@@ -21,9 +21,9 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
     if (!wrapper || !canvas || !context || !maskContext) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const introContent = wrapper.closest<HTMLElement>('.portfolio-intro-content');
     const styles = getComputedStyle(wrapper);
-    const ink = styles.getPropertyValue('--intro-name-ink').trim();
+    const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
+    let ink = styles.getPropertyValue('--name-ink').trim();
     let width = 0;
     let height = 0;
     let elapsed = 0;
@@ -141,14 +141,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       if (elapsed < DURATION) frameId = window.requestAnimationFrame(animate);
     };
 
-    const startWhenRevealed = () => {
-      if (introContent?.dataset.introState === 'docking' && prepared && !cancelled) {
-        window.cancelAnimationFrame(frameId);
-        started = true;
-        elapsed = DURATION;
-        draw(elapsed);
-        return;
-      }
+    const start = () => {
       if (!prepared || started || cancelled) return;
       if (reducedMotion.matches) {
         started = true;
@@ -156,7 +149,6 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
         draw(elapsed);
         return;
       }
-      if (introContent?.dataset.introState === 'covered') return;
       started = true;
       startedAt = performance.now();
       frameId = window.requestAnimationFrame(animate);
@@ -175,7 +167,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       mask.height = height;
       prepared = true;
       draw(reducedMotion.matches ? DURATION : elapsed);
-      startWhenRevealed();
+      start();
     };
 
     const settle = () => {
@@ -189,11 +181,15 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       if (prepared) draw(elapsed);
     };
 
-    const revealObserver = new MutationObserver(startWhenRevealed);
-    if (introContent) revealObserver.observe(introContent, { attributes: true, attributeFilter: ['data-intro-state'] });
+    const recolor = () => {
+      ink = styles.getPropertyValue('--name-ink').trim();
+      if (prepared) draw(elapsed);
+    };
+
     const resizeObserver = new ResizeObserver(prepare);
     resizeObserver.observe(wrapper);
     reducedMotion.addEventListener('change', settle);
+    darkMode.addEventListener('change', recolor);
     document.addEventListener('visibilitychange', settle);
     void document.fonts.ready.then(() => {
       if (!cancelled) prepare();
@@ -208,9 +204,9 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       wrapper.removeEventListener('focus', focus);
       wrapper.removeEventListener('blur', leave);
       window.cancelAnimationFrame(frameId);
-      revealObserver.disconnect();
       resizeObserver.disconnect();
       reducedMotion.removeEventListener('change', settle);
+      darkMode.removeEventListener('change', recolor);
       document.removeEventListener('visibilitychange', settle);
     };
   }, []);
