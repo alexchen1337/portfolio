@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FEED_TYPES } from "@/lib/site";
 import { getListedWritings } from "@/lib/writings";
 
-export const metadata: Metadata = { title: "writings" };
+export const metadata: Metadata = {
+  title: "writings",
+  description: "Essays by Alex Chen on startups, software engineering, college, luck, and competitive gaming.",
+  alternates: { canonical: "/writings", types: FEED_TYPES },
+};
 
 export default function WritingsPage() {
   const writings = getListedWritings();

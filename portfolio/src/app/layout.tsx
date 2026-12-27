@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import LavaBackground from "./components/LavaBackground";
+import { PERSON } from "@/lib/person";
 import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/next"
 
@@ -19,7 +20,8 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
-  description: "personal portfolio",
+  description: PERSON.description,
+  authors: [{ name: PERSON.name, url: SITE_URL }],
   alternates: { types: FEED_TYPES },
   openGraph: { type: "website", siteName: SITE_NAME },
   twitter: { card: "summary_large_image", creator: "@alexch3n" },
