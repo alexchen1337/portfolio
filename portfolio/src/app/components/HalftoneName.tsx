@@ -6,7 +6,7 @@ const NAME = 'alex chen';
 const CHARACTERS = 'abcdefghijklmnopqrstuvwxyz0123456789!?#%&*+=/';
 const DURATION = 1400;
 const FRAME_INTERVAL = 65;
-const DOT_SPACING = 1.3;
+const DOT_SPACING = { home: 1.3, header: 0.8 };
 
 export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 'header' }) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -22,6 +22,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const styles = getComputedStyle(wrapper);
+    const spacing = DOT_SPACING[variant];
     const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
     let ink = styles.getPropertyValue('--name-ink').trim();
     let width = 0;
@@ -69,11 +70,11 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       context.beginPath();
 
       if (progress === 1) cloud = [];
-      for (let y = DOT_SPACING / 2; y < height; y += DOT_SPACING) {
-        for (let x = DOT_SPACING / 2; x < width; x += DOT_SPACING) {
+      for (let y = spacing / 2; y < height; y += spacing) {
+        for (let x = spacing / 2; x < width; x += spacing) {
           const alpha = pixels[(Math.floor(y) * width + Math.floor(x)) * 4 + 3] / 255;
           if (alpha < 0.12) continue;
-          const radius = Math.sqrt(alpha) * DOT_SPACING * 0.5;
+          const radius = Math.sqrt(alpha) * spacing * 0.5;
           if (progress === 1) cloud.push({ x, y, px: x, py: y, vx: 0, vy: 0, radius });
           context.moveTo(x + radius, y);
           context.arc(x, y, radius, 0, Math.PI * 2);
@@ -209,7 +210,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
       darkMode.removeEventListener('change', recolor);
       document.removeEventListener('visibilitychange', settle);
     };
-  }, []);
+  }, [variant]);
 
   return (
     <span ref={wrapperRef} className={`home-page__name home-page__name--${variant}`} role="img" aria-label={NAME} tabIndex={variant === 'home' ? 0 : undefined}>
