@@ -87,7 +87,7 @@ const PROJECTS: Project[] = [
     description: "world's first ads library for Roblox devs",
     date: 'dec 2026',
     note: {
-      lead: 'built in 2 days as a side project, now generating revenue.',
+      lead: 'built in 2 days as a side project, now generating revenue',
       points: [
         'helps roblox devs track, find and generate high-ctr thumbnails',
         'agent-first, so it all works from claude or chatgpt too',
