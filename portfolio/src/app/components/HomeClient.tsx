@@ -19,7 +19,7 @@ const EXPERIENCES: Experience[] = [
     logo: '/melius.png',
     role: 'member of technical staff',
     company: 'melius',
-    date: 'jun 2026',
+    date: 'jun 2026 — present',
     // note: {
     //   lead: 'engineer #2, product',
     //   points: [
