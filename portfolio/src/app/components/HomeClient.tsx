@@ -48,9 +48,9 @@ const EXPERIENCES: Experience[] = [
   },
   {
     href: 'https://marci.eecs.utk.edu/index.html',
-    logo: '/marci.png',
+    logo: '/utk.png',
     role: 'researcher',
-    company: 'marci lab',
+    company: 'marci lab (utk)',
     date: 'nov 2025 — feb 2026',
     // note: {
     //   lead: 'ML project w/ Dr. Santos',
