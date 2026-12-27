@@ -24,7 +24,7 @@
   --home-row-pad-x: 12px;
 }
 
-/* Dark mode swaps the inks: cream waves on warm near-black */
+/* Dark mode swaps the inks: cream ink on warm near-black */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #151515;
@@ -48,18 +48,13 @@ body {
 }
 
 body {
-  --waves-height: clamp(120px, 22vh, 200px);
-  padding-bottom: var(--waves-height);
+  padding-bottom: 2rem;
   color: var(--foreground);
   background-color: var(--background);
   font-family: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-}
-
-body:has(.writings-article) {
-  padding-bottom: 2rem;
 }
 
 * {
@@ -85,28 +80,6 @@ a:hover {
   padding: 2rem;
 }
 
-.halftone-waves {
-  position: fixed;
-  inset: auto 0 0;
-  display: block;
-  width: 100%;
-  height: var(--waves-height);
-  pointer-events: none;
-  user-select: none;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Posts drop the waves for reading; they sink away instead of vanishing */
-.halftone-waves[data-sunk] {
-  transform: translateY(100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .halftone-waves {
-    transition: none;
-  }
-}
-
 /* Home landing outer padding — tweak with .home-page vars below */
 .container:has(.home-page) {
   padding: 1.4rem 2rem 1.65rem;
@@ -130,8 +103,7 @@ a:hover {
   min-height: 60vh;
 }
 
-/* Route + header transitions: content prints in through a halftone screen,
-   the same dot language as the waves */
+/* Route + header transitions: content prints in through a halftone screen */
 @property --halftone-dot {
   syntax: '<length>';
   inherits: false;
@@ -804,14 +776,12 @@ p {
   flex-direction: column;
   justify-content: center;
   max-width: 534px;
-  min-height: calc(100svh - var(--waves-height));
+  min-height: 100svh;
 }
+body:has(.home-page) { padding-bottom: 0; }
 .main-content:has(.home-page) { min-height: 0; }
 
 @media (max-width: 600px) {
-  body:has(.home-page) {
-    --waves-height: clamp(100px, 16svh, 132px);
-  }
   .container:has(.home-page) { padding: 24px; }
   .home-page .home-experience-row { flex-wrap: wrap; gap: 0; }
   .home-page .home-experience-row__left { flex-basis: 100%; }
@@ -1035,21 +1005,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 .not-found__title { margin: 1.5rem 0 0.5rem; }
 .not-found__text { max-width: 40ch; font-size: 14px; color: var(--muted); }
 
-.wave-footer { z-index: 0; position: fixed; inset: auto 0 0; height: var(--waves-height); pointer-events: none; transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
-.wave-footer .halftone-waves { position: absolute; inset: 0; height: 100%; opacity: 0; }
-.wave-footer[data-ready] .halftone-waves { animation: waves-arrive 1200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes waves-arrive { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: none; } }
-@keyframes waves-fade { from { opacity: 0; } to { opacity: 1; } }
-.wave-footer[data-sunk] { transform: translateY(100%); }
-.wave-surface { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; pointer-events: auto; cursor: pointer; }
-.wave-surface:active { scale: 1; }
-.wave-surface:focus-visible { outline-offset: -6px; outline-style: dotted; }
-/* The boat sails in from the left once the waves are there to carry it. */
-.paper-boat { z-index: 2; position: fixed; top: calc(100% - var(--waves-height)); left: 0; display: grid; place-items: center; width: 48px; height: 44px; color: var(--halftone-ink); pointer-events: none; transform: translate3d(calc(20vw - 24px), calc(var(--waves-height) * 0.23 - 9px), 0); animation: boat-arrive 1100ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both; }
-.paper-boat[data-sunk], .wave-footer:not([data-ready]) + .paper-boat { visibility: hidden; animation: none; }
-@keyframes boat-arrive { from { translate: calc(-20vw - 72px) 0; } to { translate: 0 0; } }
-
-
 .email-popup { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; color: var(--foreground); }
 .email-popup:not([open]) { display: none; }
 .email-popup::backdrop { background: transparent; }
@@ -1076,15 +1031,12 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
-  .paper-boat, .email-copy-icon, .email-flap, .email-check { animation: none !important; }
-  .wave-footer[data-ready] .halftone-waves { animation-name: waves-fade; }
+  .email-copy-icon, .email-flap, .email-check { animation: none !important; }
   .email-check { stroke-dashoffset: 0; }
-  .wave-footer, .home-social-link, button, .pill-link, .next-writing__arrow, .home-experience-row, .home-project-row, .home-project-row__date, .home-project-row__name .elastic-arrow { transition: none; }
+  .home-social-link, button, .pill-link, .next-writing__arrow, .home-experience-row, .home-project-row, .home-project-row__date, .home-project-row__name .elastic-arrow { transition: none; }
   .home-page .home-social-link:hover, .header-back-link:hover .header-back-link__arrow, .next-writing:hover .next-writing__arrow { transform: none; }
   button:active, .pill-link:active, .home-experience-row:active, .home-project-row:active { scale: 1; }
 }
-
-.container { z-index: 1; }
 
 /* Notes that unfold under home rows. */
 .hover-note { position: relative; margin: 0 -12px; border-radius: var(--pill-radius); }
@@ -1098,15 +1050,16 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
 .hover-note__photo { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 14px; border-radius: 4px; }
 .hover-note__visit { display: none; }
 
-/* The page is centred from its resting height, so an opening row grows downwards
-   instead of sliding out from under the pointer. */
+/* The page is placed from its resting height, so an opening row grows downwards instead
+   of sliding out from under the pointer. It sits higher when an open note needs the room. */
 .container:has(.home-page) {
   --home-resting-height: 503px;
+  --home-note-room: 260px;
   justify-content: flex-start;
-  padding-top: max(1.4rem, calc((100svh - var(--waves-height) - var(--home-resting-height)) / 2));
+  padding-top: max(1.4rem, min((100svh - var(--home-resting-height)) / 2, 100svh - var(--home-resting-height) - var(--home-note-room)));
 }
 @media (max-width: 600px) {
-  .container:has(.home-page) { --home-resting-height: 616px; }
+  .container:has(.home-page) { --home-resting-height: 616px; --home-note-room: 0px; }
 }
 .hover-note { transition: background 150ms ease; }
 .hover-note[data-open] { background: var(--wash); }
@@ -1137,11 +1090,6 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
   }
   .hover-note__photo { grid-area: 1 / 2 / -1; align-self: start; margin-top: 3px; }
 }
-
-/* On the home page the waves sit at the end of the page, so an open row pushes them down. */
-body:has(.home-page) { position: relative; min-height: 100svh; }
-body:has(.home-page) .wave-footer { position: absolute; }
-body:has(.home-page) .paper-boat { position: absolute; top: auto; bottom: calc(var(--waves-height) - 44px); }
 
 @media (hover: none) {
   .hover-note__visit { display: inline-block; margin-top: 12px; padding-block: 4px; color: var(--muted); }
