@@ -513,14 +513,14 @@ p {
     --home-row-pad-y: vertical padding inside writing rows
     Site default for these is in :root; home overrides below for a denser landing.
   */
-  --home-copy-size: 17px;
+  --home-copy-size: 14.5px;
   --section-label-weight: 400;
   --section-label-tracking: 0;
   --home-section-pad-y: 14px;
   --home-section-gap: 11px;
   --home-row-pad-y: 3px;
   --home-row-pad-x: 0px;
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
   font-size: var(--home-copy-size);
   line-height: 1.45;
 }
@@ -779,8 +779,8 @@ p {
 }
 
 /* The hover pill hangs outside the column so the text stays aligned with the labels.
-   Newsreader sits high in its line, so the top needs more padding to look even. */
-.home-page :is(.home-experience-row, .home-project-row, .home-misc-row) { margin: 0 -12px; padding: 5px 12px 2.5px; border-radius: var(--pill-radius); transition: background 150ms ease, color 150ms ease, scale 180ms var(--spring-ease); }
+   Bricolage sits low in its line, so the bottom needs more padding to look even. */
+.home-page :is(.home-experience-row, .home-project-row, .home-misc-row) { margin: 0 -12px; padding: 4px 12px 6px; border-radius: var(--pill-radius); transition: background 150ms ease, color 150ms ease, scale 180ms var(--spring-ease); }
 .home-misc-row:hover { background: var(--wash); color: var(--hover-fg); }
 .home-page .home-social-link { opacity: 1; transition: color 200ms ease, transform 200ms ease; }
 .home-page .home-social-link:hover { color: var(--foreground); transform: scale(1.15); }
@@ -788,14 +788,12 @@ p {
 .home-page .section-label { font-weight: 400; }
 .home-page .home-section__label-pad { padding-bottom: 2px; }
 .home-page .home-page__top { align-items: flex-end; padding-bottom: 14px; }
-.home-page .home-page__name { width: 112px; height: 30px; font-size: 25px; }
+.home-page .home-page__name { width: 104px; height: 28px; font-size: 21.5px; }
 .home-page .frieren-viewport { width: 72px; }
 .home-page .home-project-row { gap: 0; }
 .home-misc-row { display: flex; justify-content: space-between; gap: 12px; }
 .home-misc-row__action { color: var(--muted); }
 .home-misc-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* Newsreader's lowercase sits above the middle of its line, so lift the logos to match */
-.home-page .affiliation-logo { transform: translateY(-0.09em); }
 .home-page .home-project-row__header { align-items: center; }
 .home-page .home-project-row__name { font-weight: 400; }
 .home-page .home-project-row__description { font-size: inherit; letter-spacing: 0; line-height: inherit; }
@@ -823,7 +821,7 @@ p {
   .home-page .home-experience-row__date { margin-left: 0; }
   .home-social-link { width: 36px; height: 36px; }
   .home-page .home-page__socials { gap: 6px; margin-left: -8px; }
-  .home-page .home-misc-row { padding-block: 8px 5.5px; }
+  .home-page .home-misc-row { padding-block: 7px 9px; }
 }
 
 .home-page .writing-row {
