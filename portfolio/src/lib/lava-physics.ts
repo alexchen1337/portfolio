@@ -79,8 +79,8 @@ function moveOrb(orb: Orb, pull: Pull, force: Point, barrier: Barrier, unit: num
   const before = measureBarrier(barrier, orb);
   const overlap = orb.radius - before.distance;
   if (overlap > 0) {
-    ax += before.nx * overlap * 130;
-    ay += before.ny * overlap * 130;
+    ax += before.nx * overlap * 40;
+    ay += before.ny * overlap * 40;
   }
   if (overlap > -orb.radius * 0.3) {
     const slide = detour(orb, pull, barrier);
