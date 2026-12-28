@@ -1,4 +1,6 @@
 export const ORB_COUNT = 8;
+// The first orbs drift in the side margins when there's room: even ones left, odd ones right.
+export const MARGIN_ORBS = 6;
 
 type Point = { x: number; y: number };
 export type Barrier = { left: number; top: number; right: number; bottom: number };
@@ -12,7 +14,7 @@ export type Orb = Point & {
   axisX: number;
   axisY: number;
 };
-export type LavaWorld = { width: number; height: number; unit: number; barrier: Barrier; time: number };
+export type LavaWorld = { width: number; height: number; unit: number; barrier: Barrier; time: number; gather: Point | null };
 export type Well = Point & { strength: number; isHolding: boolean };
 type Pull = Point & { stiffness: number; damping: number };
 
@@ -23,6 +25,8 @@ const GRAVITY = 16;
 const GRAVITY_REACH = 0.35;
 const CROWDING = 45;
 const STEP = 1 / 90;
+
+export const isLeftMarginOrb = (index: number) => index < MARGIN_ORBS && index % 2 === 0;
 
 export const createOrb = (x: number, y: number, radius: number): Orb =>
   ({ x, y, vx: 0, vy: 0, radius, squash: 1, squashSpeed: 0, axisX: 1, axisY: 0 });
@@ -48,7 +52,7 @@ export function measureBarrier({ left, top, right, bottom }: Barrier, { x, y }: 
 export function restingOrb(index: number, { width, height, unit, barrier, time }: LavaWorld) {
   const climb = 0.5 + 0.5 * Math.sin(time * 0.16 + index * 2.4);
   const margin = Math.min(barrier.left, width - barrier.right);
-  if (margin > unit * 0.9 && index < 6) {
+  if (margin > unit * 0.9 && index < MARGIN_ORBS) {
     const across = margin * (0.5 + 0.4 * Math.sin(time * 0.13 + index * 1.9));
     return {
       x: index % 2 ? width - across : across,
@@ -56,7 +60,7 @@ export function restingOrb(index: number, { width, height, unit, barrier, time }
       radius: Math.min(margin * 0.3, unit * (0.29 + 0.07 * Math.sin(index * 3.3))),
     };
   }
-  const slot = margin > unit * 0.9 ? 0.4 + (index - 6) * 0.2 : (index + 0.5) / ORB_COUNT;
+  const slot = margin > unit * 0.9 ? 0.4 + (index - MARGIN_ORBS) * 0.2 : (index + 0.5) / ORB_COUNT;
   return {
     x: width * slot + Math.sin(time * 0.11 + index * 2.1) * unit * 0.25,
     y: height - unit * (0.1 + climb * 0.4),
@@ -153,6 +157,11 @@ export function stepOrbs(orbs: Orb[], world: LavaWorld, well: Well, delta: numbe
   const pulls = orbs.map((orb, index): Pull => {
     const rest = restingOrb(index, world);
     orb.radius += (rest.radius - orb.radius) * (1 - Math.exp(-3 * delta));
+    if (world.gather && isLeftMarginOrb(index)) {
+      const angle = index * 1.05 + world.time * 1.3;
+      const reach = world.unit * 0.12;
+      return { x: world.gather.x + Math.cos(angle) * reach, y: world.gather.y + Math.sin(angle) * reach, stiffness: 70, damping: 13 };
+    }
     if (!well.isHolding) return { x: rest.x, y: rest.y, stiffness: 1.6, damping: 1.7 };
     // Each orb is a little lazier than the last, so the group strings out behind.
     const angle = index * 2.4 + world.time * 0.7;

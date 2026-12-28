@@ -1058,6 +1058,30 @@ button, .pill-link, .home-experience-row, .home-project-row { transition: scale 
   button:active, .email-action:active, .pill-link:active, .home-experience-row:active, .home-project-row:active { scale: 1; }
 }
 
+/* Hovering a row prints an aside over its date. */
+.date-swap { position: relative; display: inline-block; }
+.date-swap__date { transition: opacity 120ms ease; }
+.date-swap__aside { position: absolute; top: 0; right: 0; white-space: nowrap; visibility: hidden; }
+@media (max-width: 600px) {
+  .home-experience-row .date-swap__aside { right: auto; left: 0; }
+}
+@media (hover: hover) {
+  a:hover .date-swap__date { opacity: 0; }
+  a:hover .date-swap__aside { visibility: visible; animation: halftoneReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+a:focus-visible .date-swap__date { opacity: 0; }
+a:focus-visible .date-swap__aside { visibility: visible; animation: halftoneReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: no-preference) {
+  .date-swap__aside {
+    -webkit-mask: radial-gradient(circle, #000 var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / 5px 5px;
+    mask: radial-gradient(circle, #000 var(--halftone-dot), transparent calc(var(--halftone-dot) + 0.5px)) 0 0 / 5px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date-swap__date { transition: none; }
+  a .date-swap__aside { animation: none !important; }
+}
+
 /* Hover notes, switched off along with the note code in HomeClient.tsx. To bring them
    back, move this comment's end up to just below this paragraph and delete the last line.
    Every note shares one height (min-height below), so rows hold still as you move down
