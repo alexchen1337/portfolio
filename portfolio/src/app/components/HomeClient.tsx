@@ -20,6 +20,7 @@ const EXPERIENCES: Experience[] = [
     role: 'member of technical staff',
     company: 'melius',
     date: 'jun 2026 — present',
+    aside: 'eng #2, product',
     // note: {
     //   lead: 'engineer #2, product',
     //   points: [
@@ -36,6 +37,7 @@ const EXPERIENCES: Experience[] = [
     role: 'software eng intern',
     company: 'google',
     date: 'mar 2026 — jun 2026',
+    aside: 'ai search team',
     // note: {
     //   lead: 'ai search team',
     //   points: [
@@ -52,6 +54,7 @@ const EXPERIENCES: Experience[] = [
     role: 'researcher',
     company: 'marci lab (utk)',
     date: 'nov 2025 — feb 2026',
+    aside: 'sponsored by DCSA',
     // note: {
     //   lead: 'ML project w/ Dr. Santos',
     //   points: [
@@ -68,6 +71,7 @@ const EXPERIENCES: Experience[] = [
     role: 'software eng intern',
     company: 'nexus',
     date: 'mar 2025 — aug 2025',
+    aside: 'product + data engineering',
     // note: {
     //   lead: 'product/data engineer for ai edtech platform',
     //   points: [
@@ -84,9 +88,11 @@ const PROJECTS: Project[] = [
   {
     href: 'https://adsblox.com',
     logo: '/adsblox.png',
+    lavaLogo: '/adsblox-lava.svg',
     name: 'adsblox',
     description: 'growth platform for Roblox devs',
     date: 'dec 2026',
+    aside: 'zero to revenue in <48 hours',
     // note: {
     //   lead: 'two day side project now revenue generator',
     //   points: [
