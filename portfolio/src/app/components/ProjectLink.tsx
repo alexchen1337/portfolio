@@ -9,8 +9,6 @@ export type Project = {
   name: string;
   description?: string;
   logo?: string;
-  /** Bolder drawing of the logo for the lava, whose lines are too thick for fine detail. */
-  lavaLogo?: string;
   date: string;
   aside?: string;
   note?: Note;
@@ -26,7 +24,6 @@ export default function ProjectLink({ project, noteId }: { project: Project; not
       target="_blank"
       rel="noopener noreferrer"
       className="home-project-row"
-      data-lava-logo={project.lavaLogo ?? project.logo}
       aria-describedby={noteId}
       aria-label={label}
     >

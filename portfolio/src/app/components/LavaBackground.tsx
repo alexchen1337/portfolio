@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { createOrb, measureBarrier, ORB_COUNT, restingOrb, stepOrbs, type LavaWorld } from '@/lib/lava-physics';
-import { createLogo, loadLogoField, stepLogo, type LogoField } from '@/lib/lava-logo';
 import { createLavaRenderer, MAX_PULSES } from '@/lib/lava-renderer';
 
 const STILL_TIME = 14;
@@ -34,10 +33,7 @@ export default function LavaBackground() {
     const darkMode = window.matchMedia('(prefers-color-scheme: dark)');
     const build = () => createLavaRenderer(gl, getComputedStyle(document.body).getPropertyValue('--halftone-ink').trim());
     let renderer = build();
-    const world: LavaWorld = { width: 0, height: 0, unit: 1, barrier: { left: 0, top: 0, right: 0, bottom: 0 }, time: STILL_TIME, gather: null };
-    const logo = createLogo();
-    const logoFields = new Map<string, LogoField | null>();
-    let logoRow: HTMLElement | null = null;
+    const world: LavaWorld = { width: 0, height: 0, unit: 1, barrier: { left: 0, top: 0, right: 0, bottom: 0 }, time: STILL_TIME };
     const pointer = { x: 0, y: 0, strength: 0, isActive: false, isHolding: false };
     let press: { x: number; y: number; id: number; hasMoved: boolean } | null = null;
     let pulses: Array<{ x: number; y: number; born: number }> = [];
@@ -74,27 +70,12 @@ export default function LavaBackground() {
       return createOrb(x, y, radius);
     });
 
-    const draw = () => renderer?.draw({ ...world, orbs, logo, reveal, pulses });
+    const draw = () => renderer?.draw({ ...world, orbs, reveal, pulses });
     const drawStill = () => {
       measure();
       Object.assign(pointer, { strength: 0, isHolding: false });
-      Object.assign(logo, { morph: 0, speed: 0 });
-      world.gather = null;
       for (let step = 0; step < 240; step++) stepOrbs(orbs, world, pointer, 1 / 30);
       draw();
-    };
-
-    // Rows name their logo in data-lava-logo; its outline is traced the first time it's needed.
-    const logoTarget = () => {
-      const src = logoRow?.dataset.lavaLogo;
-      if (!logoRow?.isConnected || !src || pointer.isHolding || hiddenRef.current) return null;
-      if (!logoFields.has(src)) {
-        logoFields.set(src, null);
-        loadLogoField(src).then((field) => logoFields.set(src, field), () => {});
-      }
-      const field = logoFields.get(src);
-      const { top, height } = logoRow.getBoundingClientRect();
-      return field ? { field, y: top + height / 2 } : null;
     };
 
     const animate = (timestamp: number) => {
@@ -106,7 +87,6 @@ export default function LavaBackground() {
       const isPulling = pointer.isActive && measureBarrier(world.barrier, pointer).distance > 0;
       pointer.strength += ((isPulling ? 1 : 0) - pointer.strength) * (1 - Math.exp(-4 * delta));
       pointer.isHolding = press?.hasMoved ?? false;
-      stepLogo(logo, orbs, world, logoTarget(), delta);
       stepOrbs(orbs, world, pointer, delta);
       reveal = Math.min(1, Math.max(0, reveal + (hiddenRef.current ? -delta / 0.5 : delta / 1.1)));
       draw();
@@ -151,12 +131,7 @@ export default function LavaBackground() {
       press = null;
       if (event.pointerType !== 'mouse') pointer.isActive = false;
     };
-    const findRow = (target: EventTarget | null) => (target instanceof Element ? target.closest<HTMLElement>('[data-lava-logo]') : null);
-    const hover = (event: PointerEvent) => { if (event.pointerType === 'mouse') logoRow = findRow(event.target); };
-    const focus = (event: FocusEvent) => { if ((event.target as Element).matches(':focus-visible')) logoRow = findRow(event.target); };
-    const blur = (event: FocusEvent) => { if (logoRow && findRow(event.target) === logoRow && !logoRow.matches(':hover')) logoRow = null; };
     const leave = () => {
-      logoRow = null;
       if (!press) pointer.isActive = false;
     };
     // Dragging the lava shouldn't also select the text it passes over.
@@ -187,9 +162,6 @@ export default function LavaBackground() {
     resizeObserver.observe(container);
     window.addEventListener('pointerdown', down);
     window.addEventListener('pointermove', move);
-    window.addEventListener('pointerover', hover);
-    window.addEventListener('focusin', focus);
-    window.addEventListener('focusout', blur);
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
     window.addEventListener('mousedown', keepSelection);
@@ -209,9 +181,6 @@ export default function LavaBackground() {
       resizeObserver.disconnect();
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerover', hover);
-      window.removeEventListener('focusin', focus);
-      window.removeEventListener('focusout', blur);
       window.removeEventListener('pointerup', release);
       window.removeEventListener('pointercancel', release);
       window.removeEventListener('mousedown', keepSelection);
