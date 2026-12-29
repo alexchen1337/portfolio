@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const NAME = 'alex chen';
 const CHARACTERS = 'abcdefghijklmnopqrstuvwxyz0123456789!?#%&*+=/';
@@ -8,8 +9,10 @@ const DURATION = 1400;
 const FRAME_INTERVAL = 65;
 const DOT_SPACING = { home: 1.3, header: 0.8 };
 const CANVAS_BLEED = 16;
+let hasPlayedIntro = false;
 
 export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 'header' }) {
+  const reduced = useReducedMotion();
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -28,7 +31,7 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
     let ink = styles.getPropertyValue('--name-ink').trim();
     let width = 0;
     let height = 0;
-    let elapsed = 0;
+    let elapsed = hasPlayedIntro ? DURATION : 0;
     let startedAt = 0;
     let lastFrame = 0;
     let frameId = 0;
@@ -145,7 +148,8 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
 
     const start = () => {
       if (!prepared || started || cancelled) return;
-      if (reducedMotion.matches) {
+      hasPlayedIntro = true;
+      if (reducedMotion.matches || elapsed === DURATION) {
         started = true;
         elapsed = DURATION;
         draw(elapsed);
@@ -157,9 +161,8 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
     };
 
     const prepare = () => {
-      const bounds = wrapper.getBoundingClientRect();
-      width = Math.round(bounds.width);
-      height = Math.round(bounds.height);
+      width = wrapper.offsetWidth;
+      height = wrapper.offsetHeight;
       if (!width || !height) return;
       const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round((width + CANVAS_BLEED * 2) * pixelRatio);
@@ -214,7 +217,13 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
   }, [variant]);
 
   return (
-    <span ref={wrapperRef} className={`home-page__name home-page__name--${variant}`} role="img" aria-label={NAME} tabIndex={variant === 'home' ? 0 : undefined}>
+    <motion.span
+      ref={wrapperRef}
+      layoutId={reduced ? undefined : 'halftone-name'}
+      transition={{ layout: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } }}
+      className={`home-page__name home-page__name--${variant}`}
+      role="img" aria-label={NAME} tabIndex={variant === 'home' ? 0 : undefined}
+    >
       <span className="home-page__name-fallback" aria-hidden="true">{NAME}</span>
       <canvas
         ref={canvasRef}
@@ -222,6 +231,6 @@ export default function HalftoneName({ variant = 'home' }: { variant?: 'home' | 
         style={{ inset: -CANVAS_BLEED, width: `calc(100% + ${CANVAS_BLEED * 2}px)`, height: `calc(100% + ${CANVAS_BLEED * 2}px)` }}
         aria-hidden="true"
       />
-    </span>
+    </motion.span>
   );
 }

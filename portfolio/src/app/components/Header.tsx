@@ -16,24 +16,22 @@ export default function Header() {
 
   return (
     <header style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '1.5rem 0 1rem' }}>
-      <HalftoneReveal key={backHref}>
-        <Link
-          href={backHref}
-          className="header-back-link"
-          style={{
-            fontSize: '14px',
-            fontWeight: 700,
-            color: 'var(--accent)',
-            textDecoration: 'none',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-          }}
-        >
-          <span className="header-back-link__arrow">{'<-'}</span>
-          {isWritingPost ? 'writings' : <HalftoneName variant="header" />}
-        </Link>
-      </HalftoneReveal>
+      <Link
+        href={backHref}
+        className="header-back-link"
+        style={{
+          fontSize: '14px',
+          fontWeight: 700,
+          color: 'var(--accent)',
+          textDecoration: 'none',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+        }}
+      >
+        <span className="header-back-link__arrow">{'<-'}</span>
+        {isWritingPost ? <HalftoneReveal>writings</HalftoneReveal> : <HalftoneName variant="header" />}
+      </Link>
     </header>
   );
 }

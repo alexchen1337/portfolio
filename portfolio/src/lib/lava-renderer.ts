@@ -1,11 +1,9 @@
-import { FIELD_SIZE, type LavaLogo } from './lava-logo';
-import { BARRIER_ROUNDING, MARGIN_ORBS, ORB_COUNT, type LavaWorld, type Orb } from './lava-physics';
+import { BARRIER_ROUNDING, ORB_COUNT, type LavaWorld, type Orb } from './lava-physics';
 
 export const MAX_PULSES = 4;
 
 export type LavaFrame = LavaWorld & {
   orbs: Orb[];
-  logo: LavaLogo;
   reveal: number;
   pulses: Array<{ x: number; y: number; born: number }>;
 };
@@ -33,9 +31,6 @@ uniform vec4 uOrbs[${ORB_COUNT}];
 uniform vec2 uAxes[${ORB_COUNT}];
 uniform vec3 uPulses[${MAX_PULSES}];
 uniform int uPulseCount;
-uniform sampler2D uLogo;
-uniform vec3 uLogoBox;
-uniform float uMorph;
 out vec4 color;
 
 vec2 shock(vec2 p) {
@@ -59,19 +54,10 @@ float barrier(vec2 p) {
   return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - ${BARRIER_ROUNDING}.0;
 }
 
-// The logo's outline, inflated so its strokes are round like the orbs.
-float logo(vec3 q) {
-  vec2 p = (q.xy - uLogoBox.xy) / uLogoBox.z;
-  vec2 inside = clamp(p, -0.98, 0.98);
-  float rim = (texture(uLogo, inside * 0.5 + 0.5).r + length(p - inside)) * uLogoBox.z + 0.13;
-  return length(vec2(0.5 * (rim + sqrt(rim * rim + 0.002)), q.z)) - 0.135;
-}
-
 // q is in units, with y down the page and z towards the viewer.
 float shape(vec3 q) {
   float swell = sin(q.x * 1.7 + uTime * 0.2) * 0.05 + sin(q.x * 3.1 - uTime * 0.16) * 0.03;
   float field = length(vec2(uSize.y / uUnit - q.y + 0.14, q.z)) - 0.32 - swell;
-  float group = 10.0;
   for (int i = 0; i < ${ORB_COUNT}; i++) {
     vec4 orb = uOrbs[i];
     if (orb.z < 0.01) continue;
@@ -79,11 +65,8 @@ float shape(vec3 q) {
     float along = dot(delta.xy, uAxes[i]);
     vec3 across = delta - vec3(uAxes[i] * along, 0.0);
     float body = length(vec4(across * sqrt(orb.w), along / orb.w)) - orb.z;
-    if (i < ${MARGIN_ORBS} && i % 2 == 0) group = blend(group, body * min(1.0, orb.w), min(0.42, orb.z * 2.6));
-    else field = blend(field, body * min(1.0, orb.w), min(0.42, orb.z * 2.6));
+    field = blend(field, body * min(1.0, orb.w), min(0.42, orb.z * 2.6));
   }
-  if (uMorph > 0.001) group = mix(group, logo(q), uMorph);
-  field = blend(field, group, mix(0.42, 0.03, min(1.0, uMorph)));
   return -blend(-field, barrier(q.xy * uUnit) / uUnit, 0.16);
 }
 
@@ -106,7 +89,7 @@ void main() {
   if (gap > 0.06) return;
 
   // Misses near the silhouette keep its normal, so lines stay smooth to the edge.
-  vec2 e = vec2(mix(0.004, 0.014, min(1.0, uMorph)), 0.0);
+  vec2 e = vec2(0.004, 0.0);
   vec3 normal = normalize(vec3(
     shape(closest + e.xyy) - shape(closest - e.xyy),
     shape(closest - e.yxy) - shape(closest + e.yxy),
@@ -173,20 +156,16 @@ export function createLavaRenderer(gl: WebGL2RenderingContext, ink: string) {
   const axisData = new Float32Array(ORB_COUNT * 2);
   const pulseData = new Float32Array(MAX_PULSES * 3);
   const tone = gl.createTexture();
-  const outline = gl.createTexture();
   const target = gl.createFramebuffer();
-  for (const texture of [outline, tone]) {
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  }
-  let outlineVersion = -1;
+  gl.bindTexture(gl.TEXTURE_2D, tone);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   let columns = 0;
   let rows = 0;
 
   return {
-    draw({ width, height, unit, barrier, time, orbs, logo, reveal, pulses }: LavaFrame) {
+    draw({ width, height, unit, barrier, time, orbs, reveal, pulses }: LavaFrame) {
       const ratio = gl.canvas.width / Math.max(1, width);
       const cell = Math.max(1, Math.round(CELL * ratio));
       const nextColumns = Math.max(1, Math.ceil(gl.canvas.width / cell));
@@ -218,16 +197,6 @@ export function createLavaRenderer(gl: WebGL2RenderingContext, ink: string) {
       gl.uniform2fv(scene.uniform('uAxes'), axisData);
       gl.uniform3fv(scene.uniform('uPulses'), pulseData);
       gl.uniform1i(scene.uniform('uPulseCount'), pulses.length);
-      gl.uniform1i(scene.uniform('uLogo'), 1);
-      gl.uniform3f(scene.uniform('uLogoBox'), logo.x / unit, logo.y / unit, logo.half / unit);
-      gl.uniform1f(scene.uniform('uMorph'), logo.morph);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, outline);
-      if (outlineVersion !== logo.version) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, FIELD_SIZE, FIELD_SIZE, 0, gl.RED, gl.FLOAT, logo.field);
-        outlineVersion = logo.version;
-      }
-      gl.activeTexture(gl.TEXTURE0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -242,7 +211,6 @@ export function createLavaRenderer(gl: WebGL2RenderingContext, ink: string) {
       gl.deleteProgram(scene.program);
       gl.deleteProgram(screen.program);
       gl.deleteTexture(tone);
-      gl.deleteTexture(outline);
       gl.deleteFramebuffer(target);
     },
   };

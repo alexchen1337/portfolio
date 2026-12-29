@@ -7,7 +7,6 @@ export default function ExperienceLink({ experience: exp, noteId }: { experience
   return (
   <a href={exp.href} target="_blank" rel="noopener noreferrer"
     className="home-experience-row home-experience-row--link"
-    data-lava-logo={exp.logo}
     aria-describedby={noteId}
     aria-label={`${exp.role} at ${exp.company}, ${exp.date}, ${exp.aside}`}>
     <span className="home-experience-row__left">
